@@ -4,7 +4,7 @@ type: reference
 tags: [nature, animals, ecology, game-design, narrative]
 status: draft
 created: 2026-10-25
-updated: 2026-11-04
+updated: 2026-11-30
 verified: |
   1차 출처로 확인: 없음(논문 원문을 읽지 않았다).
   2차 출처만 있음(박물관·자연보호 단체·주 정부 야생동물 기관·과학 매체·Wikipedia): 두더지 독립 시기와 침의 독·지렁이 창고,
@@ -25,6 +25,21 @@ verified: |
   (평균 성체 수명 68.5년·암컷 성숙 약 15.6년·12.5년마다 번식 — 2026-11-04 PMC 원문 검색 요약·Royal Society 보도·phys.org로 봤다).
   한 자리 지키기는 J. Zool. 2020(Balázs 등, 8년 표지·재포획, 대부분 몇 년 동안 10m 안, 한 마리는 2,569일 그 자리) 초록·보도로 봤다.
   눈은 피부 밑에 묻혀 퇴화했지만 빛을 느낀다는 것, 전기·자기장을 느낀다는 것은 대중 과학 요약에서만 봤다(1차 연구 못 찾음).
+  2026-11-30 검색 요약으로만 본 것(원문은 안 읽음): 황새는 울음소리가 거의 없고 부리를 부딪쳐 소리를 낸다(BirdNote·Wikipedia),
+  둥지를 해마다 다시 쓰고 쓴 횟수만큼 크다(Annales Zoologici Fennici 2010 초록) — 둥지 무게는 출처마다 달라(60~250kg·500kg) 쓰지 않는다.
+  어치(*Garrulus glandarius*)는 도토리가 많은 해에 한 마리가 수천 개를 흩어 묻고 공간 기억이 좋으며 참나무가 퍼지는 데 한몫한다
+  (J. Ornithology 2021·2024 단보의 서론, Pons & Pausas 2007 Oecologia 발신기 연구 제목·요약). "가을마다 몇 개" 같은 평균 수치는 못 찾았다.
+  까치는 반짝이는 것에 끌리지 않는다(Shephard 등 2014 Animal Cognition — Exeter 대학 보도·ScienceDaily: 64번 가운데 2번만 건드리고 곧 버림,
+  낯선 물건을 꺼린다). 까치가 새 쫓는 쇠침을 둥지에 엮은 다섯 사례(Hiemstra 등 2023 Deinsea — National Geographic·Science News,
+  "새를 쫓으려고 썼다"는 해석은 다른 연구자가 근거 부족이라 했다). 한국 전봇대의 까치집이 나뭇가지·철사로 정전을 일으킨다(KED Global 2023).
+  다윈나무껍질거미(*Caerostris darwini*)는 줄을 바람에 풀어 보내 강을 건너지른다 — 다리 줄 최대 약 25m
+  (PLOS ONE 2011·J. Arachnology 2010 요약). 큰 거미가 바람을 타고 날아 옮겨 다닌다(ballooning)는 것은 이번에 확인하지 못했다.
+  비버 둑은 못을 만들어 포식자를 막고, 집(lodge)의 입구는 물속에 둔다 — 겨울에 얼어 막히지 않으려면 물 깊이 0.6~0.9m(NPS·Wikipedia).
+  꼬리로 물을 쳐 알린다는 것은 이번 검색에 안 나왔다(널리 알려진 서술이지만 확인 못 함).
+  아홉띠아르마딜로(*Dasypus novemcinctus*)는 숨을 최대 6분 참고 물 밑을 걸어 건너거나 장에 공기를 넣어 뜬다(NPS·Rainforest Alliance).
+  세띠아르마딜로는 건조한 카팅가·세하두·차코의 덤불숲에 산다(Wikipedia·Animal Diversity Web) — 물을 건넌다는 자료는 못 찾았다.
+  다람쥐(시베리아다람쥐 *Tamias sibiricus*)는 볼주머니와 겨울잠 덕에 한 곳 저장·흩어 묻기를 다 하고, 연구에서는 흩어 묻는 쪽으로 다룬다.
+  유라시아청설모는 흩어 묻기만 한다(Steele & Yi 2020 Frontiers·Robin 2022 리뷰 요약).
   확인 못 함: "다람쥐가 묻은 열매의 60~80%를 잊는다" 수치(1차 연구 못 찾음), 뽕나무버섯 균사가 빛난다(foxfire)는 것,
   땃쥐 독이 생쥐 몇 마리를 죽일 수 있다는 수치(출처마다 다름), 두꺼비가 비 오는 밤에 주로 나온다는 것(일반 서술만 봤다).
 sources:
@@ -67,6 +82,24 @@ sources:
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC3148688
   - https://asknature.org/strategy/legs-detect-small-vibrations-for-communication/
   - https://uwm.edu/field-station/bug-of-the-week/water-strider-revisited/
+  - https://birdnote.org/node/14727
+  - https://en.wikipedia.org/wiki/White_stork
+  - https://bioone.org/journals/Annales-Zoologici-Fennici/volume-47/issue-3/086.047.0303/Nest-Size-Nest-Building-Behaviour-and-Breeding-Success-in-a/10.5735/086.047.0303.short
+  - https://link.springer.com/article/10.1007/s10336-024-02181-0
+  - https://link.springer.com/article/10.1007/s10336-021-01892-y
+  - https://www.uv.es/jgpausas/papers/PonsPausas2007-Oecol_acorn-dispersal.pdf
+  - https://news-archive.exeter.ac.uk/2014/august/title_406690_en.html
+  - https://www.sciencedaily.com/releases/2014/08/140815195902.htm
+  - https://www.nationalgeographic.com/animals/article/bird-spikes-europe-magpies-nests
+  - https://www.kedglobal.com/newsView/ked202307250019
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC3202572
+  - https://www.bioone.org/doi/full/10.1636/B09-113.1
+  - https://en.wikipedia.org/wiki/Beaver_dam
+  - https://www.nps.gov/gaar/learn/nature/beaver-natures-engineer.htm
+  - https://www.nps.gov/liri/learn/nature/mammals-nine-banded-armadillo.htm
+  - https://www.rainforest-alliance.org/species/armadillo/
+  - https://animaldiversity.org/accounts/Tolypeutes_tricinctus/
+  - https://www.frontiersin.org/articles/10.3389/fevo.2020.00259/full
 ---
 
 # 캐릭터 설정에 쓰는 실제 동물·생태 사실
@@ -93,6 +126,13 @@ sources:
 | 소금쟁이(*Gerridae*) | 물 위에 떠서 다리로 수면을 두드려 **물결로 신호를 보낸다**(짝 찾기·쫓아내기·먹이 찾기). 다른 소금쟁이는 다리의 감각기로 물결을 읽는다. 1970년대 Wilcox가 *Rhagadotarsus*로 처음 보였다 | 2차(대학 자연 학습 자료·AskNature 요약). 주파수 수치는 출처마다 다름 | 물 위에서 빠르고, 물결 고리를 퍼뜨리는 적 |
 | 올름(동굴도롱뇽 *Proteus anguinus*) | 유럽 디나르알프스 동굴 물에 사는 눈 없는 흰 도롱뇽. 사육 집단 자료의 모형으로 **최대 수명 약 100년**(추정값이지 잰 값이 아니다). 대사가 느리고 거의 움직이지 않는다 — 8년 표지 조사에서 대부분 몇 년 동안 10m 안에 머물렀고 한 마리는 2,569일(약 7년) 같은 자리에 있었다. 눈은 피부 밑에 묻혀 있어도 빛을 느끼고, 전기·자기장을 느낀다고들 한다 | 2차(Biology Letters 2010 원문 검색 요약·Royal Society 보도·J. Zool. 2020 초록과 보도). 전기 감각은 대중 과학 요약만 | 오래 한 자리를 지킨 눈 없는 늙은 물의 주인, 보지 않고 떨림·물결로 찾는다 |
 | 다람쥐·청설모 | 열매를 여기저기 묻고(분산 저장), 다 찾지 못한 열매가 싹터 숲을 다시 만든다 | 2차(자연 단체). **"60~80%를 잊는다"는 출처 없는 수치**라 쓰지 않는다 | 잊음이 심음이 되는 사연 |
+| 다람쥐 ↔ 청설모 | 열매 저장은 **한 곳간(larder) ↔ 흩어 묻기(scatter)** 사이의 띠다. 유라시아청설모는 흩어 묻기만 하고, 다람쥐(시베리아다람쥐)는 볼주머니와 겨울잠 덕에 둘 다 한다 — "다람쥐 = 한 곳에 쌓아 두는 쪽"으로 단정할 수 없다 | 2차(리뷰 요약) | "잊는 이의 거울"로 다람쥐를 세우려다 접었다 — 대비의 근거가 약하다. 가설을 검증으로 버린 예 |
+| 어치(산까치 *Garrulus glandarius*) | 까마귓과. 도토리가 많은 해에 **한 마리가 수천 개를 흩어 묻고**, 공간 기억으로 찾아 먹는다. 못 찾은 것이 싹터 **참나무가 퍼진다** | 2차(논문 서론·요약). 평균 수치는 없음 | "하나도 못 잊는 이" — 묻고 잊는 청설모의 거울. 기억을 혼자 쥔 이가 그것을 건네는 이야기 |
+| 황새(*Ciconia ciconia*) | 울음소리가 거의 없고 **부리를 딱딱 부딪쳐** 소리를 낸다. 둥지를 해마다 **다시 쓰고 덧쌓아** 쓴 만큼 커진다(수백 년 쓰인 자리의 기록도 있다) | 2차. 둥지 무게 수치는 출처마다 달라 버림 | 말 못 하는 큰 길손(다들 제멋대로 통역한다). 커지기만 하는 둥지 = 길목을 막는 것 |
+| 까치(*Pica pica*) | **반짝이는 것을 모은다는 것은 속설**이다 — 실험에서는 낯선 물건을 반짝이든 아니든 꺼렸다. 한편 철사·쇠침 같은 **단단한 것을 둥지에 엮는** 것은 실제로 본다(전봇대 까치집의 정전, 새 쫓는 쇠침으로 지은 둥지) | 2차(대학 보도·과학 매체·경제지) | "훔친 게 아니라 주운 둥지 재료". 도둑 까치로 그리지 않는다 |
+| 큰 왕거미류(다윈나무껍질거미 *Caerostris darwini*) | 꽁무니의 줄을 **바람에 풀어 보내** 건너편에 걸리게 해서 강을 건너지른다. 다리 줄이 약 25m에 이른다 | 2차(PLOS ONE 2011·J. Arachnology 요약). 큰 거미의 ballooning은 확인 못 함 | 고개를 줄로 닫은 파수자. 같은 재주가 다리를 놓는 법이 된다(막는 줄 → 잇는 줄) |
+| 비버 | 둑은 **못을 만들려는 것**이고, 못은 포식자를 막고 물속에 입구를 둔 집을 지킨다. 물이 얕아지면 입구가 드러나거나 언다 | 2차(NPS·Wikipedia). 꼬리로 물 치기는 이번에 확인 못 함 | "둑은 집이다" — 헐면 집을 잃는다. 악당이 아닌 맞수 |
+| 아르마딜로와 물 | 물 밑을 걸어 건너거나(숨 최대 6분) 장에 공기를 넣어 뜨는 것은 **아홉띠아르마딜로**다. 공처럼 말리는 **세띠아르마딜로**는 메마른 덤불숲의 짐승이고 물을 건넌다는 자료를 못 찾았다 | 2차(NPS·ADW) | 한 캐릭터에 두 종의 재주를 섞지 않는다 — 말리는 아르마딜로를 물에 넣는 설정은 근거가 없다 |
 
 ## 왜?
 - 동물 습성은 이미 "그 동물다움"이라 플레이어가 설명 없이 받아들인다. 설정과 그림(삽 같은 앞다리, 예민한 손)이 서로를 증명한다.
@@ -100,6 +140,7 @@ sources:
 
 ## 함정
 - 인기 기사·해충 업체 블로그가 숫자를 부풀린다(다람쥐 망각 비율). 숫자는 1차 연구를 못 찾으면 쓰지 않는다.
+- 같은 이름 아래 종이 여럿이면 **재주가 종을 넘어 섞인다**(아르마딜로: 말리기는 세띠, 물 건너기는 아홉띠). 캐릭터의 종을 하나로 못 박고 그 종의 것만 쓴다.
 - 종마다 다르다. "두더지"는 유럽두더지 기준이고 미국 동부두더지 등은 다를 수 있다. 땃쥐도 독이 있는 것은 일부 종(*Blarina*·*Neomys* 등)이다.
 - 검색 결과 위쪽에 해충 업체 블로그가 많다(박쥐·땃쥐). 박물관·대학·정부 기관 자료를 먼저 본다.
 
