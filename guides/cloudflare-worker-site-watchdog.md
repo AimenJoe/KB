@@ -27,6 +27,9 @@ verified: |
   직접 겪음(2026-11-27, wrangler 4.156.2 dev): 진입 파일(`main`)에 `export const X = "…"`를 더하자 workerd가
   `Incorrect type for map entry 'X': the provided value is not of type 'function or ExportedHandler'`로 시작하지 못했다(`node --test`는 통과). export를 지우니 됨.
   Cron 두 개를 한 Worker에: `scheduled`의 `controller.cron`이 설정 문자열 그대로(`20 7 * * FRI`) 와서 갈랐다(wrangler dev `__scheduled?cron=`, 실제 배포 둘 다 확인).
+  직접 겪음(2026-11-23·11-30, 반송 메일 헤더): 확인된 Outlook 메일함에는 SPF·DKIM·DMARC pass로 도착했지만, 그 메일함의 받은편지함 규칙이
+  Gmail로 다시 보낸 사본(`Resent-From`, `X-MS-Exchange-Inbox-Rules-Loop`)을 Gmail이 `550 5.7.26 … sender is unauthenticated`(DKIM·SPF 모두 실패)로 거부 → postmaster@outlook.com 반송. 규칙을 끄자 멈춤.
+  확인 못 함: Outlook 규칙의 "리디렉션"과 "전달" 중 어느 쪽이었는지(헤더로는 가르지 않음), "전달"이면 통과하는지.
   확인 못 함: 실제 배포 뒤 메일 도착·Custom Domain 인증서 시간, `secret bulk`가 배포 전 Worker에도 되는지(그래서 배포 뒤에 넣는다).
 sources:
   - https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
@@ -82,6 +85,7 @@ sources:
 - **진입 파일에서는 핸들러(`default`, Durable Object·Workflow 클래스) 말고 아무것도 export하지 않는다.** workerd는 진입 모듈의 이름 있는 export를 모두 진입점으로 읽어, 상수 하나만 export해도 Worker가 시작하지 못한다(배포 전 `wrangler dev`에서 잡힌다, Node 시험으로는 안 잡힌다). 시험에서 쓸 값은 다른 모듈에 둔다.
 - Cron 여러 개를 한 Worker에 두면 `scheduled(controller)`의 `controller.cron`(설정에 적은 문자열 그대로)으로 할 일을 가른다 — 무료판 Cron 다섯 개를 Worker마다 쓰지 않아도 된다. 문자열을 코드와 `wrangler.jsonc` 두 곳에 쓰게 되니 서로를 가리키는 주석을 남긴다.
 - 로그인이 필요한 API를 Worker에서 부를 때 쿠키 통은 직접: 응답의 `Set-Cookie`가 여럿이면 `headers.get("set-cookie")`는 쉼표로 이어 붙여 날짜(`Expires=Fri, 19-Nov…`)와 섞인다 — `headers.getSetCookie()`로 줄마다 받는다. `redirect: "manual"`로 중간 응답의 쿠키도 놓치지 않는다. 세션이 오는데 API가 401이면 앱이 함께 보내는 다른 쿠키(기기 정보 등)가 빠진 것일 수 있다 — 브라우저·프록시로 잡은 요청의 쿠키를 하나씩 빼 보며 찾는다. 자동 로그인 값은 Worker 비밀 값에, 만료되면 실패 메일이 오게.
+- **알림을 받는 메일함에서 다른 메일함으로 자동 전달하지 않는다.** 전달된 사본은 보낸 사람이 내 도메인(`ops@…`)인데 실제로 보낸 곳은 메일함 업체 서버라, Gmail 같은 곳은 인증 실패로 거부하고 첫 메일함에 `postmaster` 반송만 쌓인다. 두 곳에서 받고 싶으면 둘째 주소도 Email Routing에 확인된 받는 주소로 넣고 Worker가 `to: [a, b]`로 직접 보낸다(확인된 주소면 무료).
 - 파일 크기를 HEAD의 `content-length`로 보면 Cloudflare Workers 정적 파일에서는 늘 0이다(헤더를 안 준다) — 길이가 없으면 GET으로 받아 잰다.
 
 ## 관련 노트
