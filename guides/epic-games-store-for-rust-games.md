@@ -4,7 +4,7 @@ type: guide
 tags: [gamedev, epic, rust, release, achievements, github-actions]
 status: draft
 created: 2026-11-04
-updated: 2026-11-13
+updated: 2026-12-01
 verified: |
   1차 출처로 확인(2026-11-04, dev.epicgames.com 원문을 헤드리스 브라우저로 읽음 — store.epicgames.com은 봇 확인 창에 막힘):
   - EOS "Log In with an Epic Games Account"(Connect): Auth 로그인 → EOS_Auth_CopyIdToken → EOS_Connect_Login(EOS_ECT_EPIC_ID_TOKEN) →
@@ -26,6 +26,12 @@ verified: |
   2026-11-13 더함(Brand Review Intro 원문 — 사용자가 붙여 준 한국어판, 실제 반려 사유): 개인정보처리방침은 Epic이 하는 일을 주장하지 않는다.
   2026-11-13 바로잡음(Domain Verification 원문을 검색 요약으로 읽음 — dev.epicgames.com 직접 접속은 세션에서 막힘): 최상위 도메인 승인 = 하위 도메인 자동 승인(전엔 반대로 적었다),
     도메인 확인과 브랜드 검토의 주소 꼴을 맞춘다, 메일용 하위 도메인은 따로 확인.
+  2026-12-01 더함(dev.epicgames.com 원문, 헤드리스 브라우저로 렌더링해 읽음 — 그냥 받으면 본문이 비어 온다):
+    Storefront Media Guide의 캐러셀 영상 규격(1920×1080·≤300MB·30/60fps·MP4·Quality High·AAC 스테레오 48kHz 320kbps — 코덱 이름은 없음),
+    Content Requirements의 영상 정책(덮개가 검으면 안 됨 등), BuildPatchTool 1.7 지침의 `-mode=ListBinaries`(`-OnlyLabeled`·`-Num`·`-OutputFile`).
+    직접 해 봄: ListBinaries -OnlyLabeled의 JSON에 `buildVersion`·`labels[{labelName, platform, sandboxId}]`·`created`·`updated`가 온다 —
+    활성화한 빌드는 Live, 앞 빌드는 Rollback. 같은 JSON에 30분짜리 서명된 매니페스트 주소도 들어 있다.
+    ffprobe로 잼: `-preset slow -tune animation`만 준 x264 1080p30은 레벨 5.0으로 나온다. 그것이 Epic 영상 처리에 걸리는지는 확인 못 함.
   2차 출처만 있음: 런처 인자 이름 `-AUTH_PASSWORD=<교환 코드>`(포럼·gist — 원문 참조 문서 "Auth Interface Reference > Epic Games Launcher"는 못 읽음).
   확인 못 함: EOS 로컬 언어 코드 꼴(zh-Hans·pt-BR 등), EGS 업적(XP) 일괄 올리기 템플릿, BuildPatchTool의 macOS 앱 실행 경로 꼴.
 sources:
@@ -44,6 +50,9 @@ sources:
   - https://dev.epicgames.com/docs/epic-online-services/accounts-and-social/eos-epic-account-services/brand-review/domain-verification
   - https://dev.epicgames.com/docs/epic-online-services/eos-fundamentals/identity-provider-management
   - https://forums.unrealengine.com/t/how-to-test-eos-lct-exchangecode/886227
+  - https://dev.epicgames.com/docs/epic-games-store/sales-and-marketing/marketing/storefront-media-guide
+  - https://dev.epicgames.com/docs/epic-games-store/requirements-guidelines/content-guidelines
+  - https://dev.epicgames.com/docs/epic-games-store/publishing-tools/uploading-binaries/bpt-instructions-170
 ---
 
 # Rust 게임을 Epic Games Store에 붙이기
@@ -73,7 +82,13 @@ Steam처럼 **Cargo 기능 하나**(`epic`, Windows만)로 가르고, 없으면 
 ### 4. 업로드
 - BuildPatchTool `-mode=UploadBinary`(조직·제품·아티팩트·클라이언트 아이디, 비밀은 `-ClientSecretEnvVar`, `-BuildVersion`은 겹치지 않게, `-CloudDir`은 임시 폴더). 라벨 붙이기·출시는 포털에서 사람이.
 - **아티팩트**는 오퍼(기본 게임)를 만들면 자동으로 하나 생기는 "내려받는 것 하나"다. 플랫폼마다·샌드박스마다 따로 만들지 않는다 — Windows·macOS 바이너리를 같은 아티팩트에 올리고 바이너리마다 Manage Platforms로 플랫폼을 고른다. 올리는 곳은 늘 Dev 샌드박스, Stage·Live로는 Release Management로 올린다. `-BuildVersion`은 아티팩트 안에서 플랫폼까지 겹치면 안 된다(`1.0.0-windows`·`1.0.0-macos`). 아티팩트에 배포(deployment) ID를 걸어 두면 런처가 `-epicdeploymentid`·`-epicsandboxid`를 넘긴다(선택). [원문: Manage Artifacts·BPT 1.8]
+- **지금 어느 판이 나가 있나**는 포털 밖에서도 본다: `-mode=ListBinaries -OnlyLabeled -OutputFile=<json>`(올리기와 같은 자격). 플랫폼을 고르면 Live 라벨이 붙고 앞 빌드는 Rollback이 된다. 공개 상점 페이지나 추적 사이트에는 빌드가 안 보인다. 결과 JSON을 CI 로그에 통째로 찍지 않는다 — 서명된 매니페스트 주소(30분)와 샌드박스 아이디가 들어 있다. 판·라벨·날짜만 뽑는다.
 - 리눅스 러너에서 Linux판 BuildPatchTool로 Windows·macOS 빌드를 올릴 수 있다(빌드 폴더만 있으면 된다 — 원문이 플랫폼별 도구가 같다고 함).
+
+### 4b. 상점 영상(캐러셀)
+- 규격: 1920×1080, 300MB까지, 30 또는 60fps, MP4, 소리 AAC 스테레오 48kHz **320kbps**. 문서는 영상 코덱을 적지 않는다 — H.264 High, 레벨 4.2 아래로 못 박는다(ffmpeg `-profile:v high -level:v 4.2 -refs 4 -g 60`, bt709 표시). 도트 영상에 `-tune animation`을 주면 참조 프레임이 늘어 레벨이 5.0으로 뛴다.
+- **첫 칸과 덮개가 검으면 안 된다**(캐러셀 미리 보기가 빈 칸으로 보인다) — 어둠에서 떠오르는 시작을 쓰지 않는다. 덮개는 영상의 처음 카드와 같은 그림이면 덮개에서 영상으로 이어진다.
+- 그림·영상의 화면 글은 영어여야 한다(다른 언어 화면은 그 언어의 현지화 페이지에). 등급 기관의 등급 표시를 영상에 넣지 않는다. 다른 플랫폼을 언급하면 Epic 법적 고지를 같이 넣는다.
 
 ### 5. 포털 준비(사람이 하는 순서)
 1. 조직·상품 만들기 → 제품 설정에 제품 ID·Live 샌드박스·Live 배포가 생긴다. 클라이언트는 없다.
