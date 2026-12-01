@@ -4,7 +4,7 @@ type: guide
 tags: [gamedev, game-design, roguelite, meta-progression, economy, testing]
 status: draft
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-01
 verified: |
   1차 출처로 확인(직접 구현·실행, nail-under-the-roots 0305·0306, 2026-11-23~24, Rust):
   - 진짜 길·굴 생성기(`Route::generate`·`dungeon::generate`)를 시드 200개로 돌려 런 하나의 반딧불·씨앗 기대값과 분포(p10·중앙·p90)를 내는
@@ -14,11 +14,13 @@ verified: |
     가장 오래된 자리부터 바꾸기)로 끝없는 쓸 곳을 넣고 단위 시험.
   - 같이 찾은 버그: 다음 런 가방에 넣을 거둔 산딸기가 가방 상한을 넘으면 조용히 사라졌다 → 빈자리만큼 꺼내고 나머지는 다음 런으로(시험).
   - "86런·14~21시간이 적당하다"는 사장 판정(2026-11-24, 한 게임 기준).
+  1차(2026-12-01, Knellroot 0291): 같은 탐침을 아이템 수·상인 짐 값(짐 하나 평균 97~103 = 지역 첫 벌이 206~279의 절반쯤)으로 넓혀 돌림.
   2차 출처만 있음: 행동 하나의 벌이 = Σ(값 × 확률)·사건 날 벌이와 평소 벌이 견주기(Roblox Creator Hub), 들어오는 곳 > 나가는 곳이면 쌓이고
   반대면 막힌다·쓸 곳을 들어오는 곳보다 먼저 계획(Unity·1kx 글). 모두 온라인 경제 중심 글이라 혼자 하는 유료 게임에 맞는 부분만 옮겼다.
   확인 못 함: 로그라이트 메타 화폐를 "런 몇 번"으로 맞춘 1차 자료. Hades 밤의 거울 총비용(보석 칸 빼고 6,165)은 위키뿐이고 런당 벌이는
   공개된 값이 없어 견주지 못했다.
 sources:
+  - https://github.com/AimenJoe/knellroot/blob/release/v0.9/docs/decisions/0291-drops-merchant-and-key-passive-road.md
   - https://create.roblox.com/docs/production/game-design/balance-virtual-economies
   - https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3
   - https://medium.com/1kxnetwork/sinks-faucets-lessons-on-designing-effective-virtual-game-economies-c8daf6b88d05
@@ -44,6 +46,7 @@ sources:
 - 행동 하나의 벌이 = Σ(값 × 확률). 이것을 **게임의 실제 지도·방·적 생성기**를 시드 수백 개로 돌려 더한다(무시 시험 하나, `--ignored`).
   손 계산은 방 수·적 수·갈래 확률이 얽혀 틀리기 쉽다.
 - 평균만 보지 말고 **분포**(p10·중앙·p90)와 **길(층)마다** 값을 낸다 — 첫 길에서 쓰러진 사람의 벌이가 실제 초반 속도다.
+- 재화만이 아니라 **아이템 수**도 같은 탐침으로 낸다(지역마다 처음 바탕 + 떨굼 기댓값 → 가방 수, 정리하는 사람·안 하는 사람) — 상점 값은 "짐 하나 ≈ 그 지역 한 바퀴 벌이의 몇 분의 몇"으로 읽는다([아이템을 얻는 길](../concepts/item-sources-drops-and-merchant.md), Knellroot 0291).
 - 가정은 적어 둔다: 버티기 방에서 몇 %를 잡나, 갈림길은 어떻게 고르나, 허브에서 바로 내려가면 건너뛰는 쉼터가 있나.
 
 ### 3. 쓸 곳을 런 수로

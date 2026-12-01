@@ -4,15 +4,17 @@ type: concept
 tags: [gamedev, game-design, loot, inventory, ui]
 status: draft
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-01
 verified: |
   1차(2026-11-17, Knellroot 0226 직접 구현·단위 시험·헤드리스 화면): 가방 30칸(낀 것 포함), 떨굼은 바닥에(그 아이템의 모델 + 등급의 빛기둥 + 떨어질 때의 번쩍임),
   가득이면 줍지 못하고 남는다, 바닥의 것은 저장에 적는다, 내려놓기·지키기·한꺼번에 정리, 가방 탭(격자 + 빈 칸). 독립 리뷰가 찾은 것 넷(아래 "함정")도 직접 고쳤다.
   사람의 판정(30칸이 맞나·줍는 재미)은 전.
+  1차(2026-12-01, Knellroot 0291 직접 측정): 지역마다 가방 수 표(정리 안 함 18.1·29.2·37.0·44.8 / 쉴 때마다 정리 18.1·23.1·25.8·28.9, 한도 30)를 벌이 탐침으로 냄.
   2차 출처만 있음(2026-11-17): Diablo 4의 가방 문제와 Blizzard의 대응(PC Gamer·mein-mmo 기사), Nioh 계열의 한도(500 → 2000)와 "가득이면 새 것이 사라진다"(comicbook.com 칼럼·
   nerdschalk 안내 글 — Nioh 3 기준), Elden Ring이 넘친 것을 화톳불 상자로 보낸다는 것(커뮤니티 글 — 공식 문서 없음), 한도의 유래가 메모리 제약이라는 것(Kotaku),
   "한도는 아이템 사이에 진짜 맞바꿈이 있을 때만 판단이 된다"(Game Developer·Giant Bomb의 의견 글). 개발사 1차 문서로 확인한 것은 없다.
 sources:
+  - https://github.com/AimenJoe/knellroot/blob/release/v0.9/docs/decisions/0291-drops-merchant-and-key-passive-road.md
   - https://github.com/AimenJoe/knellroot/blob/release/v0.7/docs/decisions/0226-inventory-proposal.md
   - https://www.pcgamer.com/diablo-4-has-finally-fixed-its-loot-problem-but-now-it-needs-to-fix-its-loot-problem
   - https://comicbook.com/gaming/feature/nioh-3-once-again-highlights-team-ninjas-huge-loot-problem
@@ -42,6 +44,8 @@ sources:
 
 ### 크기는 셈으로
 "다 모았을 때의 바탕 수 + 한 바퀴에 떨어지는 여벌 수"가 첫 값이다. 정리 없이 한 바퀴를 돌면 끝에서 한 번 닿는 크기 — 한도가 있다는 것은 알되 일이 되지 않는다. 낀 것도 센다(끼고 벗을 때 수가 안 바뀐다 — "벗었더니 넘친다" 같은 모서리가 없다). 지도에 놓인 수가 정해진 것(열쇠·재료)은 한도 밖에 둔다.
+
+떨굼을 늘릴 때(Knellroot 0291 — 모든 것이 떨어지게)는 이 셈을 **지역마다** 진짜 스테이지 표로 다시 낸다: 지역에 닿을 때까지 쌓이는 [처음 바탕 + 떨굼 기댓값]을 "정리 안 함"과 "쉴 때마다 바탕마다 가장 값진 하나만 남김" 두 줄로. 정리하면 끝까지 한도 밑(28.9/30)이고 정리 안 하면 중간에 넘치는 자리가 "한도가 정리의 일을 한다"의 자리다. 떨굼 몫은 그 선을 넘지 않는 가장 큰 값으로(잡몹 2% — 3%면 정리해도 넘쳤다). 얻는 길 전체는 [아이템을 얻는 길](item-sources-drops-and-merchant.md).
 
 ### 가득일 때 — 누가 버리나
 | 꼴 | 좋은 점 | 나쁜 점 |
