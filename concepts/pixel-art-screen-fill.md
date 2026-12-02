@@ -10,6 +10,8 @@ verified: |
   1차 출처(개발자 글·공식 문서)로 확인했다고 보고된 것: Enter the Gungeon 480×270과 "Pixel Perfect"/scaled 두 모드, 띠를 게임 화면으로 채우는 셋째 방식은 "gameplay implications" 때문에 출시 때 못 넣음(개발자 Steam 글 2016-04-18). Shovel Knight는 세로 240을 지키고 가로만 넓힘·1080p에서 픽셀 4.5배(Yacht Club "Breaking the NES"). Celeste 320×180(Noel Berry). Animal Well 320×180·일정 해상도 아래에서 스캔라인 자동 끔(Billy Basso Steam 글). Hypnospace Outlaw 480×270·비정수 배율은 옵션("not very pretty"). Stardew Valley 1.5 줌 200%·UI 배율 분리. Unity Pixel Perfect Camera(URP)의 Crop Frame·Grid Snapping·Filter Mode 이름. Godot 4 stretch mode/aspect/scale mode(integer는 4.2부터). GameMaker 공식 블로그의 "한 축 고정, 다른 축은 비율에서". Steam Deck 호환 문서(1280×800 또는 1280×720 권장, 띠 언급 없음). Android 레터박스 가이드(4:3~21:9, 테마 띠, 늘리기 금지). Apple HIG(16:10·19.5:9·4:3). Cole Cecil 2017 필터 글, Sassone 2021 정리 글.
   2차 출처(리뷰·위키·모드·기사)만 있음: Celeste·Animal Well이 Steam Deck에서 위아래 띠(SDHQ 리뷰), Celeste 엔진의 스케일 코드(제3자 미러), CrossCode 옵션 이름, Sea of Stars "Pixel Perfect", Nuclear Throne Update 100 "Widescreen support·side art", Deltarune 테두리 옵션, Pizza Tower 필터 옵션, 여러 게임의 내부 해상도(유저 주장).
   직접 실행: 방식 (b)의 3D 판은 Knellroot 0046에서 확인(reference/macroquad/pixel-perfect-rendering.md). 2D 방 단위 게임에 (b)를 넣어 본 적은 아직 없다.
+  직접 실행(2026-12-02, nail-under-the-roots 시안 갈래 poc/fit-view, 웹 빌드 + 헤드리스 Chromium): 방식 (b)를 2D 방 단위 게임에 넣어 1920×969(시야 384×193 ×5)·1280×800(320×200 ×4)·1200×540(400×180 ×3)·1024×768(341×256 ×3)에서 띠 없이 차는 것을 스크린숏으로 확인. 시야가 홀수(193·341)여도 게임 픽셀은 고르다 — 스크린숏의 월드 영역에서 배율×배율 칸이 한 색인 비율이 고정 320×180일 때와 같았다(×5: 0.997 대 0.997, ×3: 0.995 대 0.994). 크기가 고정된 방(320×180)은 가운데에 놓이고 둘레가 어둠으로 남는 것도 확인.
+  2차 출처(블로그)만 있음: Unity Pixel Perfect Camera 체크리스트 — 짝수 해상도, Filter Mode Point, Texture Compression None, Pixel Snapping과 Upscale Render Texture는 하나만(flying16.tistory.com/2438). "홀수 해상도면 외곽선이 울퉁불퉁"의 원인 설명은 그 글의 주장이고 Unity에서 직접 확인하지 않았다.
   확인 못 함: 스무딩 필터(c)를 쓴다고 개발자가 밝힌 유명 출시작. 플레이어가 띠를 얼마나 싫어하는지의 수치. Celeste 출시판의 최종 필터. Dead Cells·Noita·Eastward·Hyper Light Drifter 등의 처리. 모바일 탑다운 도트 로그라이트의 처리.
 sources:
   - https://steamcommunity.com/app/311690/discussions/1/371919771751798558
@@ -28,6 +30,7 @@ sources:
   - https://colececil.dev/blog/2017/scaling-pixel-art-without-destroying-it/
   - https://jorenjoestar.github.io/post/pixel_art_filtering
   - https://github.com/rsn8887/Sharp-Bilinear-Shaders
+  - https://flying16.tistory.com/2438
   - https://steamdeckhq.com/game-reviews/celeste/
   - https://deltarune.wiki/w/Borders
   - https://www.gamingonlinux.com/2025/12/classic-roguelike-top-down-shooter-nuclear-throne-major-update-100-out-now
@@ -56,6 +59,14 @@ sources:
 - **Unity Pixel Perfect Camera(URP)**: Crop Frame(None/Pillarbox/Letterbox/Windowbox/Stretch Fill), Grid Snapping(None/Pixel Snapping/Upscale Render Texture), Filter Mode(Point — "can result in shimmering" / Retro AA).
 - **Godot 4**: Stretch Mode(disabled/canvas_items/viewport) × Aspect(ignore/keep/keep_width/keep_height/expand) × Scale Mode(fractional/integer, 4.2부터). 픽셀 아트 권고는 640×360 + viewport + keep(여러 비율이면 expand) + integer.
 - **GameMaker**: 한 축을 고정하고 다른 축을 화면 비율에서 구한다. 기준을 설계 크기보다 조금 작게 잡으면 "더 보이는 양"이 줄어든다.
+
+## (b)를 2D 방 단위 게임에 넣어 보니 (Naïl 시안)
+- **픽셀 퍼펙트와 화면 채우기는 다른 축이다.** 픽셀 퍼펙트 = 배율이 정수인가, 띠 = 시야를 고정했는가. 배율은 정수로 두고 시야 = floor(화면 ÷ 배율)로 잡으면 둘 다 얻는다.
+- 월드 쪽은 싸다: 카메라 가두기에 "방이 시야보다 작으면 가운데에"가 있으면 시야 크기만 바꾸면 된다. 손이 가는 곳은 **가장자리에 붙는 것**(HUD·대사 상자·안내)이다 — UI 좌표를 가운데 기준 칸에 두고, 조각마다 "어느 가장자리에 붙는가"만 정하면(`pin(왼·가·오, 위·가·아래)`) 배치 숫자는 그대로 쓴다.
+- 화면 전체를 덮는 것(어둡게 덮기·페이드)이 "기준 칸"이 아니라 "화면"을 덮는지 확인한다. 화면 크기로 그리던 것은 그대로 되고, 기준 칸 크기(320×180)로 그리던 것만 샌다.
+- **고정 크기 방은 채워지지 않는다**(더 보여 줄 것이 없다): 가운데에 놓고 둘레를 어둡게 — 띠가 "어둠 + HUD 자리"로 바뀔 뿐이다. 넓은 장소(마을·필드·문이 열린 방)에서만 실제로 더 보인다. 고정 그림(일러스트 16:9)도 같다.
+- 홀수 시야(193·341)는 렌더 타깃 왼쪽 위를 정수 카메라에 맞추는 구조에서는 문제가 없었다(위 측정). Unity처럼 카메라 중심 기준으로 그리는 엔진에서는 짝수 해상도 권고가 있다(2차 출처).
+- 엔진 용어로 옮기면: 저해상도 렌더 타깃에 그려 올리기 = Unity "Upscale Render Texture", 그릴 때 좌표 반올림 = "Pixel Snapping". Unity에서는 하나만 고르지만 직접 짠 렌더러에서는 둘을 같이 쓴다(타깃 + 반올림 + 카메라 소수점만 화면에서 밀기).
 
 ## 플랫폼이 요구하는 것
 - **Steam Deck**: 1280×800(우선)이나 1280×720 지원은 권장. 띠가 있어도 호환 통과.
