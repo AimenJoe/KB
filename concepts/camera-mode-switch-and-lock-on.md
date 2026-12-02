@@ -4,8 +4,21 @@ type: concept
 tags: [gamedev, game-design, camera, 3d, game-feel, lock-on, controller]
 status: draft
 created: 2026-11-03
-updated: 2026-11-17
+updated: 2026-12-02
 verified: |
+  1차(2026-12-02, 공식 문서·매뉴얼 원문 확인): 락온 대상 바꾸기 — Elden Ring Nightreign 공식 스타터 매뉴얼(R3 = 카메라 리셋/락온/풀기, 대상이 잡힌 동안 오른쪽 스틱으로 바꾸기),
+    God of War Ragnarök 공식 접근성 페이지(Lock-On Camera = Off/Classic/Auto-Target(죽으면 화면 안의 다른 적)/Auto-Target+(화면 밖까지), Strafe Assist, Recenter Camera on Attack),
+    Majora's Mask N64 매뉴얼(Z-타기팅 SWITCH/HOLD, 대상이 여럿이면 Z로 다음 대상, 대상 없을 때 Z = 카메라가 뒤로).
+    자동 카메라 — Elden Ring 1.04 공식 패치 노트(카메라 자동 회전 켬/끔 옵션 추가, 2022-04-19), It Takes Two 공식 접근성 페이지(Chase Camera Assistance None/Weak/Strong),
+    Xbox Accessibility Guideline 117(자동 카메라 움직임을 끌 수 있게), Cinemachine 2.9·3.1 문서(Recenter To Target Heading — Wait Time·Recentering Time, 기준 넷) + 공식 저장소 소스 기본값(인자 차례는 추정),
+    Catlike Coding Orbit Camera 튜토리얼(자동 정렬: 지연·각속도 상한·180° 근처 줄이기·걸음 크기로 줄이기).
+  1차(같은 날, 기하 셈 — 구현·사람 판정 전): 삼각대 요 빠르기 = 옆 속도/거리(6 m/s·5.5 m → 62°/s), 카메라 기준 입력에서 옆으로 쥔 스틱의 호 반지름 = 거리/세기,
+    적을 두고 돌 때는 이동 방향 따라가기가 적을 화면 밖으로 민다.
+  2차(같은 날): FFXIV 패드 십자 ←·→ = 화면의 대상을 한쪽에서 다른 쪽으로(PlayStation 공식 블로그 2021 — 포럼에는 차례가 뒤죽박죽이라는 글), Kingdom Hearts 편마다의 버튼(팬 위키),
+    FF16 Target Cycle·FF7R Lock-on Switching·Nioh·Monster Hunter Rise·Elden Ring 본편의 오른쪽 스틱 튕김(공략), 대상 바꾸기 알고리즘(개인 개발 블로그·포럼 — 원뿔 + 각·거리 점수 + 여유 + 대기, 부호 각의 가장 가까운 것, 값을 밝힌 곳 없음),
+    불만(Steam·포럼 일화: 카메라·마우스를 움직이다 대상이 바뀜, 화면 밖 적으로 넘어감), Nesky 26~50(Habr 번역 — 원 강연 영상은 보지 못함), 자동 요의 "좌우 성분 × 속도 비"(Unreal 포럼), free move zone(Gamasutra 2015).
+  확인 못 함: 소울류 자동 회전의 실제 규칙·빠르기, BotW/TotK·Genshin·Mario·Dragon's Dogma 2·Sekiro·God of War(2018)의 세부, 출시작이 쓰는 대상 바꾸기 문턱·대기 값,
+    자동 요 따라가기와 멀미를 잰 연구. 아래 두 절의 시작값은 knellroot에서 아직 아무도 해 보지 않았다.
   1차(2026-11-17, Knellroot 0227 직접 구현·단위 시험): 숄더뷰 크로스헤어의 적을 쿼터뷰 커서 칸에 넣으면 걷던 몸이 그 적에게 돈다 — 옛 길로 시험을 돌려 몸 쪽 (-0.57, -0.82)로 실패, 원거리 전용 칸으로 바꿔 통과.
   1차(직접 구현·시험·헤드리스 화면, 2026-11-14, knellroot 0188): 자유 숄더뷰를 뒤 5.5m·위 2.6m·주시점 앞 3m·높이 1.6m(FOV 52°)로 — 몸 가운데 NDC (0, −0.33);
   주시점 둘레로 0.2 rad 내려다보면 −0.55로 빠졌고, 몸 둘레로 카메라째 돌리니 −0.25~0.65 rad에서 그대로. 벽 밀어내기를 시선 줄 당기기로 바꾸니 벽 곁에서도 가운데. 사람 판정(WoW처럼 읽히나)은 사장 요청이고 실기 판정 전.
@@ -62,6 +75,22 @@ verified: |
   - "The Poor Man's 3D Camera"(Game Developer): 가림 컬링 모양은 필요한 만큼만(원기둥 → 원뿔 → 포물면), 카메라 지연 값 맞추는 데 1~2주, 옛 제약은 다시 시험.
   확인 못 함: 전환 시간 수치의 근거 실험, 락온 구도 수치(1/3 법칙)가 패드 조작에서 실제로 낫다는 측정, 멀미 관련 연구.
 sources:
+  - https://en.bandainamcoent.eu/elden-ring/news/elden-ring-nightreign-starter-manual-xbox-series-xs
+  - https://en.bandainamcoent.eu/elden-ring/news/elden-ring-patch-notes-104
+  - https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/
+  - https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_8/Manual_Nintendo64_TheLegendOfZeldaMajorasMask_EN.pdf
+  - https://ea.com/able/resources/it-takes-two/pc/camera
+  - https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117
+  - https://docs.unity3d.com/Packages/com.unity.cinemachine@2.9/manual/CinemachineBodyOrbitalTransposer.html
+  - https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineOrbitalFollow.html
+  - https://catlikecoding.com/unity/tutorials/movement/orbit-camera/
+  - https://blog.playstation.com/?p=357397
+  - https://habr.com/en/articles/272825
+  - https://khwiki.com/Lock-On
+  - https://ravenwhisp.github.io/Ravenwhisp/blog/implementing-directional-target-selection-for-player-combat
+  - https://community.gamedev.tv/t/selectively-switching-targets-with-right-analogue/250803
+  - https://forums.unrealengine.com/t/auto-adjusting-camera-bp-like-dark-souls-or-nintendo-games-made-simple/152026
+  - https://gamedeveloper.com/design/third-person-camera-design-with-free-move-zone
   - https://forums.crateentertainment.com/t/please-make-a-camera-zoom-lock-for-controllers/44329
   - https://steamcommunity.com/app/424370/discussions/0/3448087385660995513
   - https://www.nexusmods.com/baldursgate3/mods/945
@@ -150,6 +179,21 @@ sources:
 - **그런데 그 늦춤이 "뒤로 돌아갔을 때"를 망친다.** 입력 기준은 그 틱에 대상 쪽으로 바뀌는데 카메라는 반대편을 보고 있어 스틱이 화면과 거꾸로다. 잰 값: 2m에서 대상 뒤로 넘어가면 다시 보기까지 4.0초(40°/s), 1.2m는 4.6초 — 사장 "카메라 이동이 이상해, 너무 느린 듯". 곁을 계속 돌면 차가 180°를 넘어 카메라가 반대로 돌기까지 한다.
 - 고침(0173): **차(대상 방향 − 카메라 요)의 크기로 가른다.** 차가 문턱(45°)을 넘으면 그 두 배까지 매끄럽게 — 가까움의 늦춤을 걷고 상한을 따라잡기 값(200°/s)으로 올린다. 4.0초 → 1.6초, 먼 곳은 1.8 → 1.1초. 차가 작은 동안(멀찍이서 옆걸음)은 예전의 조용한 상한 그대로.
 - 치르는 값: 바짝 붙어 계속 원을 그리면 카메라가 그 빠르기로 따라 돈다(따라잡기가 걸린다). "늦춰서 대상이 화면을 도는 것"과 "따라 돌아서 화면이 도는 것" 가운데 고르는 것이고, 조작이 화면과 어긋나는 쪽이 더 나쁘다고 보았다 — 멀미 판정은 사람이 한다. 두 값은 랩에 둔다.
+
+### 락온 대상 바꾸기
+- 꼴은 셋: 스틱 튕김(방향) · 버튼 하나(차례 고리) · 좌우 버튼 둘(화면 왼→오에서 한 칸). 둘을 옵션으로 같이 주는 게임이 있다 — 어느 쪽도 정답이 아니다.
+- **카메라 조작과 대상 바꾸기를 같은 입력(오른쪽 스틱·마우스)에 얹으면 "카메라를 움직이려다 바뀐다"가 따라온다**(가장 흔한 불만, 2차) — 락온 중 비어 있는 버튼이 있으면 버튼이 낫다. knellroot는 쿼터뷰를 돌리는 십자 ←·→가 락온 중엔 빈 버튼이었다.
+- 버튼 둘이면 "지금 대상에서 잰 **부호 있는 방위각**(플레이어 기준)의 가장 가까운 것"이 단순하고 빠짐없다(N마리면 N−1번에 모두 닿는다). 플레이어 뒤에서 대상을 보는 락온 카메라에서는 화면 왼→오와 거의 같고, 월드가 카메라를 몰라도 셈할 수 있으며 카메라가 아직 도는 중에도 차례가 흔들리지 않는다. 로컬 X나 거리로만 줄 세우면 바라보는 쪽을 무시해 틀린다.
+- 그쪽에 없을 때 반대편으로 돌아 넘어가지 않는다 — 화면 밖 적으로 카메라가 휙 도는 것이 또 하나의 흔한 불만이다. 대상이 쓰러진 뒤 넘기기도 "화면 안만 / 화면 밖까지"를 가르는 게임이 있다(GoW Ragnarök 옵션).
+- 흔들림 막기는 셋 가운데서: 여유 점수(margin) · 바꾼 뒤 대기 · 방금 떠난 대상 건너뛰기. 스틱 축이 변할 때마다 부르면 깜빡인다 — 눌림 한 번.
+- 가까운 대상 쪽으로 카메라를 돌리면 움직일 때마다 화면이 돈다(Nesky 31) — 가까우면 옮기고, 멀면 돌린다(32).
+
+### 대상 없는 3인칭의 자동 요 따라가기
+- 요 빠르기 = 세기 × (옆 속도 / 카메라 거리): 세기 1이 "삼각대"(플레이어가 카메라 둘레를 돈다)이고, 앞·뒤로 갈 때 저절로 0이다. 입력이 아니라 **실제 속도**로 셈하면 벽에 막힐 때도 0(Nesky 23).
+- 붙일 것 넷: 각의 죽은 구역(작은 조향은 무시) · 카메라 쪽으로 걸을 때(180° 근처) 줄이기(좌우가 뒤집히는 떨림) · 수동 입력 뒤 기다림(엔진·게임 기본값은 1~2초 범위) · 상한(손으로 돌리는 것보다 느리게).
+- 카메라 기준 입력과 같이 쓰면 옆으로 쥔 스틱이 호(반지름 = 거리 / 세기)를 그린다 — 성질이지 버그가 아니다.
+- **적을 두고 도는 싸움에서는 반대 방향이 필요하다**(적을 화면에 두려면 이동 방향의 반대로 돌아야 한다) — 싸움 곁에서는 끄거나 적 추적으로 바꾼다.
+- 끌 수 있게, 세기는 단계로(XAG 117). 출시 뒤에 끄기 옵션을 넣은 큰 게임이 있다(Elden Ring 1.04). 마우스로 시점을 쥐는 사람에게는 기본 끔이 무난하다(추론).
 
 ### 랩에서 재야 할 것
 전환 시간·이징·두 FOV·거리·높이·어깨 오프셋·주시점 가중치·회전 지연·당기기 반지름. 한 화면에서 슬라이더로 바꾸며 락온을 켰다 껐다 하는 **Camera Lab**이 첫 랩이다([PoC와 Lab](../guides/poc-and-lab-before-content.md)).
