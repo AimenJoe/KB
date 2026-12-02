@@ -17,10 +17,11 @@ updated: 2026-12-01
 - [두 번째 게임 프로젝트의 첫날](../guides/second-game-project-day-one.md) — 첫 게임에서 늦게 깔아 비쌌던 규칙 15개를 첫 커밋에(입력 Actions·고정 틱·수치 한 곳·소리 큐·틱 단계·표+테스트·언어별 글·개발 시나리오·흐름 순수 함수·결정 기록·CI·라이선스·안내·이벤트 저장·KB 경계), 가져올 코드와 두고 올 코드
 - [PoC와 Lab](../guides/poc-and-lab-before-content.md) — PoC = 질문·통과 기준·시간 상한·대안, Lab = 게임 안 슬라이더(커서 없이) → 프리셋 A/B → `tuning.rs`로 내보내기, 랩마다 시나리오, Hecker의 튜닝 사다리 · 값 얼리기(기본값 스냅숏 시험 — 판정 없이 바뀌지 않게)
 - [게임 화면 색약 점검](../guides/color-vision-check-for-games.md) — 스크린숏을 Machado 행렬(선형 RGB)로 1·2·3형 + 흑백, 알아야 하는 것은 밝기·모양으로 남긴다
-- [작곡가·음향 담당 없이 게임 소리 넣기](../guides/game-audio-without-a-composer.md) — CC0 출처(Kenney·OGA), 숫자로 거르기(길이·밝기·폭·이음매), 표 + 변환 스크립트, 변형·메뉴 소리 한 곳·덕킹, 사람이 고르는 듣기 페이지, 옛 곡·새 곡 둘 다(상황으로 가르기·런마다 번갈아), 환경음 층
+- [작곡가·음향 담당 없이 게임 소리 넣기](../guides/game-audio-without-a-composer.md) — CC0 출처(Kenney·OGA)·CC-BY를 받을 때의 크레딧 장부, 숫자로 거르기(길이·밝기·폭·이음매·300Hz 위 몫), 표 + 변환 스크립트, 변형·메뉴 소리 한 곳·덕킹, 사람이 고르는 듣기 페이지(좋다/아니다로 여러 판), 옛 곡·새 곡 둘 다(상황으로 가르기·런마다 번갈아), 환경음 층
 - [인디 게임 공식 페이지](../guides/indie-game-landing-page.md)
 - [공개 데모와 바깥 의견 받기](../concepts/public-demo-and-outside-feedback.md) — 첫 경험 먼저 시험, 로그라이트는 한 바퀴 온전히·깊이는 잠금, 기술 점검, 버전이 저절로 붙는 짧은 설문, itch.io HTML5 ZIP, 행사 전에 내기 — 첫 화면에 무엇·어디서, 싣는 칸(볼거리·해 보기·팩트시트·크레딧), 이야기를 스크롤로, CSS steps() 스프라이트 띠, 움직임 줄이기, 헤드리스 녹화는 도트를 뭉갠다
 - [무료 그림·사진 구하는 곳](../reference/assets/free-image-sources.md) — Openverse·미술관 CC0·사진 사이트, PDM과 CC0, API 요령(Met v1.1, UA)
+- [게임 소리 구하는 곳](../reference/assets/free-game-audio-sources.md) — CC0·CC-BY로 바로 되는 곳(Kenney·OGA·BigSoundBank·Internet Archive의 USC 효과음·Incompetech·Scott Buckley)과 계정이 필요한 곳(freesound), 자체 라이선스의 "따로 내놓지 말 것"과 공개 레포, OGA 검색 번호, 크레딧 문구, CC-BY와 DRM
 - [CC0 16px 식물 그림 팩](../reference/assets/cc0-16px-plant-packs.md) — Idylwild(크고 촘촘 → 화단)·SpiderDave(작고 평평 → 바탕 굽기)·ansimuz·PixelFarm, 라이선스 칸 직접 읽기, 역할을 나눠 섞기
 - [게임 그림 외주 맡기기](../guides/commissioning-game-art.md) — 임시 그림으로 먼저 판정, 사양서(안전 영역·색 약속), 계약: 저작재산권 + 2차적저작물작성권 특약(한국 제45조②), 공개 레포 커밋 허락
 - [이미지 생성 모델로 게임 일러스트 그리기](../guides/image-model-for-game-illustrations.md) — 나노바나나: 직접 그린 참고 그림 + 생김새 글, 목적·세계 규칙·캐릭터·장면 덩어리, 장면마다 새 대화·스타일 덩어리 매번, 비율은 글로(구도 그림은 베낀다), 캐릭터 시트 먼저, 지울 때 대신 그릴 것, 칸마다 가장 흔한 색·작은 캐릭터 자리, ✦ 되돌리기
