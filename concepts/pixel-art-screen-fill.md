@@ -4,13 +4,15 @@ type: concept
 tags: [pixel-art, rendering, resolution, aspect-ratio, gamedev, steam-deck, mobile]
 status: draft
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 verified: |
   조사 방법: 2026-12-02 웹 조사(조사 에이전트가 아래 출처를 열어 읽고 등급을 매겼다). 이 노트를 쓴 세션이 출처를 하나씩 다시 열어 보지는 못했다(교차검증 전 — 그래서 status: draft).
   1차 출처(개발자 글·공식 문서)로 확인했다고 보고된 것: Enter the Gungeon 480×270과 "Pixel Perfect"/scaled 두 모드, 띠를 게임 화면으로 채우는 셋째 방식은 "gameplay implications" 때문에 출시 때 못 넣음(개발자 Steam 글 2016-04-18). Shovel Knight는 세로 240을 지키고 가로만 넓힘·1080p에서 픽셀 4.5배(Yacht Club "Breaking the NES"). Celeste 320×180(Noel Berry). Animal Well 320×180·일정 해상도 아래에서 스캔라인 자동 끔(Billy Basso Steam 글). Hypnospace Outlaw 480×270·비정수 배율은 옵션("not very pretty"). Stardew Valley 1.5 줌 200%·UI 배율 분리. Unity Pixel Perfect Camera(URP)의 Crop Frame·Grid Snapping·Filter Mode 이름. Godot 4 stretch mode/aspect/scale mode(integer는 4.2부터). GameMaker 공식 블로그의 "한 축 고정, 다른 축은 비율에서". Steam Deck 호환 문서(1280×800 또는 1280×720 권장, 띠 언급 없음). Android 레터박스 가이드(4:3~21:9, 테마 띠, 늘리기 금지). Apple HIG(16:10·19.5:9·4:3). Cole Cecil 2017 필터 글, Sassone 2021 정리 글.
   2차 출처(리뷰·위키·모드·기사)만 있음: Celeste·Animal Well이 Steam Deck에서 위아래 띠(SDHQ 리뷰), Celeste 엔진의 스케일 코드(제3자 미러), CrossCode 옵션 이름, Sea of Stars "Pixel Perfect", Nuclear Throne Update 100 "Widescreen support·side art", Deltarune 테두리 옵션, Pizza Tower 필터 옵션, 여러 게임의 내부 해상도(유저 주장).
   직접 실행: 방식 (b)의 3D 판은 Knellroot 0046에서 확인(reference/macroquad/pixel-perfect-rendering.md). 2D 방 단위 게임에 (b)를 넣어 본 적은 아직 없다.
   직접 실행(2026-12-02, nail-under-the-roots 시안 갈래 poc/fit-view, 웹 빌드 + 헤드리스 Chromium): 방식 (b)를 2D 방 단위 게임에 넣어 1920×969(시야 384×193 ×5)·1280×800(320×200 ×4)·1200×540(400×180 ×3)·1024×768(341×256 ×3)에서 띠 없이 차는 것을 스크린숏으로 확인. 시야가 홀수(193·341)여도 게임 픽셀은 고르다 — 스크린숏의 월드 영역에서 배율×배율 칸이 한 색인 비율이 고정 320×180일 때와 같았다(×5: 0.997 대 0.997, ×3: 0.995 대 0.994). 크기가 고정된 방(320×180)은 가운데에 놓이고 둘레가 어둠으로 남는 것도 확인.
+  직접 실행(2026-12-03, Naïl v1.0.4 갈래, 헤드리스 Chromium dpr 흉내): 배율을 논리 px(macroquad screen_width)로 재면 고밀도 폰에서 정수 배율이 한 단계 낮아져 띠가 남았다 — 기기 px(× dpi)로 재서 고침. 914×411 CSS × 2.625(= 2400×1080 폰)에서 캔버스가 2399×1078로 잡혀 ×6이 ×5로 떨어지는 것을 스크린숏으로 봤고, 배율 고를 때 4 기기 px 여유를 두어 ×6으로 차는 것을 확인. 안전 영역은 숨긴 요소 padding을 덮어 흉내 냈을 때 가장자리 HUD·터치 버튼만 안쪽으로 비키는 것을 확인(실기 값은 못 봄). 넓어진 시야에서 문 없는 옆 방의 바닥·적이 벽 너머로 보여 "뚫려 있는데 못 지나간다"는 사장 제보 — 굴 237개 BFS 시험으로 막힌 칸은 0, 원인은 보이는 것.
+  1차 출처(공식 문서, 검색 결과의 요약으로 봄 — 페이지 본문은 이 세션에서 열지 않았다): Android 15에서 대상 SDK 35+ 앱은 edge-to-edge가 강제되고, 떠 있지 않은 창의 컷아웃 모드 DEFAULT·NEVER·SHORT_EDGES가 ALWAYS로 읽혀 창이 컷아웃까지 그린다(developer.android.com "Support display cutouts", "Behavior changes: Android 15").
   2차 출처(블로그)만 있음: Unity Pixel Perfect Camera 체크리스트 — 짝수 해상도, Filter Mode Point, Texture Compression None, Pixel Snapping과 Upscale Render Texture는 하나만(flying16.tistory.com/2438). "홀수 해상도면 외곽선이 울퉁불퉁"의 원인 설명은 그 글의 주장이고 Unity에서 직접 확인하지 않았다.
   확인 못 함: 스무딩 필터(c)를 쓴다고 개발자가 밝힌 유명 출시작. 플레이어가 띠를 얼마나 싫어하는지의 수치. Celeste 출시판의 최종 필터. Dead Cells·Noita·Eastward·Hyper Light Drifter 등의 처리. 모바일 탑다운 도트 로그라이트의 처리.
 sources:
@@ -28,6 +30,8 @@ sources:
   - https://developer.android.com/games/develop/multiplatform/letterboxing
   - https://developer.apple.com/design/human-interface-guidelines/designing-for-games
   - https://colececil.dev/blog/2017/scaling-pixel-art-without-destroying-it/
+  - https://developer.android.com/guide/topics/display-cutout
+  - https://d.android.com/about/versions/15/behavior-changes-15
   - https://jorenjoestar.github.io/post/pixel_art_filtering
   - https://github.com/rsn8887/Sharp-Bilinear-Shaders
   - https://flying16.tistory.com/2438
@@ -66,6 +70,10 @@ sources:
 - 화면 전체를 덮는 것(어둡게 덮기·페이드)이 "기준 칸"이 아니라 "화면"을 덮는지 확인한다. 화면 크기로 그리던 것은 그대로 되고, 기준 칸 크기(320×180)로 그리던 것만 샌다.
 - **고정 크기 방은 채워지지 않는다**(더 보여 줄 것이 없다): 가운데에 놓고 둘레를 어둡게 — 띠가 "어둠 + HUD 자리"로 바뀔 뿐이다. 넓은 장소(마을·필드·문이 열린 방)에서만 실제로 더 보인다. 고정 그림(일러스트 16:9)도 같다.
 - 홀수 시야(193·341)는 렌더 타깃 왼쪽 위를 정수 카메라에 맞추는 구조에서는 문제가 없었다(위 측정). Unity처럼 카메라 중심 기준으로 그리는 엔진에서는 짝수 해상도 권고가 있다(2차 출처).
+- **작업 크기와 보장 영역**(Naïl 0325): 지원할 비율마다의 시야(16:9 320×180 · 16:10 320×200 · 4:3 341×256 · 20:9 400×180 · 21:9 426×180)를 가운데를 맞춰 겹친다. 모두를 감싸는 네모(432×256)가 **작업 크기** — 크기가 정해진 장면·지도는 이만큼 그린다. 모두가 겹치는 네모(320×180)가 **보장 영역** — 걷는 자리·적·꼭 보여야 하는 것은 이 안에. 시야 상한 = 작업 크기라 그보다 긴 화면(32:9)만 띠.
+- **배율은 기기 px로 잰다.** 엔진의 화면 크기가 논리 px(dpi로 나눈 값)면 고밀도 폰(dpr 2.6~3)에서 정수 배율이 한 단계 낮게 나와 띠가 남는다. 배율 = floor(기기 px ÷ 기준), 그리는 자리는 기기 px에서 내림한 뒤 dpi로 나눈다.
+- **안전 영역은 HUD만 비킨다.** 바탕은 노치 밑까지 그리고, 가장자리에 붙는 HUD·터치 버튼만 안전 영역 안으로 — 시야가 화면보다 좁아 띠가 남는 쪽은 띠가 이미 가렸으니 덜 비킨다. 화면 끝을 덮는 것(영화 띠·페이드)은 비키지 않는다.
+- **넓어진 시야는 옆 방을 보여 준다.** 방 단위 굴에서 문 없는 옆 방의 바닥·적이 벽 너머로 보이면 "뚫려 있는데 못 지나간다"로 읽힌다(Naïl 사장 제보). 안 가 본 방을 덮거나 방 사이 벽을 두껍게 하는 것을 같이 정한다.
 - 엔진 용어로 옮기면: 저해상도 렌더 타깃에 그려 올리기 = Unity "Upscale Render Texture", 그릴 때 좌표 반올림 = "Pixel Snapping". Unity에서는 하나만 고르지만 직접 짠 렌더러에서는 둘을 같이 쓴다(타깃 + 반올림 + 카메라 소수점만 화면에서 밀기).
 
 ## 플랫폼이 요구하는 것
@@ -82,6 +90,8 @@ sources:
 - 테두리가 사라지면 그동안 띠에 가려 있던 UI 넘침이 드러난다(pixel-perfect-rendering 노트의 Knellroot 기록).
 - 내부 px로 센 값(화면 크기를 상수로 쓴 카메라 경계·HUD 자리·컷씬 좌표)이 전부 변수로 바뀐다 — 상수 사용처 수가 곧 비용.
 - Godot Fullscreen 모드는 높이가 1px 줄어 정수 배율이 한 단계 내려갈 수 있다(Exclusive Fullscreen 권장) — "거의 맞는" 화면에서 띠가 갑자기 커지는 원인.
+- **브라우저 캔버스는 몇 px 모자랄 수 있다**: 캔버스 크기 = 정수로 반올림한 CSS px × devicePixelRatio라 2400×1080 폰(dpr 2.625, CSS 914.3×411.4)이 2399×1078이 된다 — 1080 = 180×6에 2px 모자라 ×6이 ×5로 떨어지고 띠가 생긴다. 배율을 고를 때 게임 1px보다 작은 여유(기기 px 몇 개)를 두고 그만큼은 잘리게 한다. 흉내 시험은 915×412(→ 1081)로만 하면 못 본다.
+- **Android 15 + 대상 SDK 35 이상은 창이 카메라 컷아웃까지 그린다**(DEFAULT·SHORT_EDGES도 ALWAYS로 읽힌다). 시스템 막대만 비키는 레이아웃(miniquad 기본 `ResizingLayout`)은 노치를 안 비킨다 — 컷아웃 인셋(`WindowInsets.Type.displayCutout()`)을 게임에 넘겨야 한다.
 - 스무딩 필터 + premultiplied alpha에서 알파 블렌딩을 안 하면 가장자리가 반짝인다(Sassone).
 
 ## 관련 노트
