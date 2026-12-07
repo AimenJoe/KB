@@ -98,3 +98,4 @@ sources:
 - [탑다운 모험 구조](adventure-field-and-procedural-dungeon.md) — 격자 하나·카메라 경계
 - [그림 못 그려도 도트 게임 만들기](../guides/pixel-art-without-an-artist.md) — 눈에 띄어야 하는 물체는 불투명·모양으로
 - [PoC와 Lab](../guides/poc-and-lab-before-content.md) — 시험 줄로 먼저 묻기
+- [탑다운 게임의 탐험 재미](exploration-fun-top-down.md) — 턱으로 묶는 지름길 고리, 보이는데 못 닿는 것

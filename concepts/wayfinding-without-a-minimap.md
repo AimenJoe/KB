@@ -1,10 +1,10 @@
 ---
 title: 미니맵 없이 길 알려 주기 — 환경 빛 + 화면 밖 화살 + 목표 글, 같은 규칙을 끝까지
 type: concept
-tags: [gamedev, game-design, level-design, ui, accessibility]
+tags: [gamedev, game-design, level-design, ui, accessibility, exploration]
 status: draft
 created: 2026-11-05
-updated: 2026-11-13
+updated: 2026-12-07
 verified: |
   1차 출처로 확인(직접 구현·헤드리스, Knellroot 0060 W1 2026-11-05 · nail-under-the-roots 0159): 갈 곳에 빛기둥 + 그 자리 빛,
   화면 밖이면 잠깐 뒤 가장자리 화살(가운데→점 선이 안쪽 테두리에 닿는 자리, 카메라 뒤면 뒤집은 방향), 목표 글을 "무엇이 일어났다"가 아니라
@@ -52,3 +52,4 @@ sources:
 - [시점 전환과 락온 카메라](camera-mode-switch-and-lock-on.md)
 - [작은 픽셀 HUD 읽히게 하기](hud-readability-and-quick-slots.md)
 - [탑다운 모험 구조](adventure-field-and-procedural-dungeon.md) — 장소를 바꾸는 칸
+- [탑다운 게임의 탐험 재미](exploration-fun-top-down.md) — 랜드마크로 말하는 안내가 그려 주는 길보다 기억에 남는다, 지역 점검표
