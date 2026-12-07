@@ -4,7 +4,7 @@ type: map
 tags: [gamedev, macroquad, rust, game-design, pixel-art, game-feel]
 status: verified
 created: 2026-10-24
-updated: 2026-11-26
+updated: 2026-12-07
 ---
 
 # 지도: 게임 개발
@@ -56,6 +56,7 @@ updated: 2026-11-26
 - [미니맵 없이 길 알려 주기](../concepts/wayfinding-without-a-minimap.md) — 갈 곳이 빛난다(같은 색 = 갈 길), 화면 밖이면 1초 뒤 가장자리 화살(카메라 뒤면 뒤집기), 목표 글은 사건이 아니라 갈 곳, 싸우는 동안은 비우기
 - [놀이 칸 밖 채우기](../concepts/surroundings-beyond-the-play-area.md) — 걷는 땅 아래 높이 안개(판 겹치기 + 깊이 버퍼), 상태 없는 입자(감아 도는 상자), 하늘 띠·공기 원근 산등성이·실루엣 하나, 흔든 이십면체 잎 무더기·각진 뿌리, 화면 고정 아지랑이·먼 클립 함정
 - [탑다운 모험 구조](../concepts/adventure-field-and-procedural-dungeon.md) — 격자 하나, 카메라 경계 사각형(연속 스크롤 = 큰 경계, 방 밀기 = 경계 바뀜), 방 그래프 던전·잠금, 저장 지점 부활, 보스 뒤 출구는 쓰러진 자리에서 멀리, 장소를 바꾸는 칸은 밟기보다 곁에서 확인 버튼
+- [탑다운 2D의 높낮이](../concepts/top-down-elevation-levels.md) — 칸의 성질 vs 높이 값(ALttP·LA vs CrossCode), 한 방향 턱(0.3초 누르기) + 두 방향 비탈, 같은 단끼리만 맞기, 단 높이는 몇 값으로·내려갈 곳만 따로 그리기, 옆면 = 벽 칸으로 줄이는 꼴
 - [선형 진행을 갈래 길로 느끼게 하는 지도](../concepts/branching-route-map.md) — 층 + 이어진 구간(엇갈림 없음·합류), 칸 종류가 결과를 바꿈, 다음 한 걸음 + 보스만 보이기(StS 지도·Hades 문)
 - [로그라이트 방이 반복되게 느껴질 때](../concepts/roguelite-room-variety.md) — 모양보다 방마다의 판단: 무리 표·세기 곡선·싸움 종류(물결·매복·버티기)·등장·곁방 보상 표지·손으로 짠 틀(시험이 규칙을 본다)
 - ["깊이 내려간다"를 보이게 하기](../concepts/conveying-descent.md) — 검은 전환 대신 지층 단면(로딩 시간 활용), 깊이 숫자 표, 지역 이름 카드, 지도 기울이기, 방 안의 위(빛줄기·떨어지는 흙·물방울)

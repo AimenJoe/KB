@@ -4,7 +4,7 @@ type: concept
 tags: [gamedev, game-design, pathfinding, game-feel]
 status: draft
 created: 2026-11-07
-updated: 2026-12-03
+updated: 2026-12-07
 verified: |
   함정 칸 걸음 값(2026-12-03): 1차 — nail-under-the-roots 0327 시험(덤불 띠의 틈으로 돌아가 덤불을 밟지 않음, 덤불로 꽉 막힌 벽은 지나옴), 칸 무더기 다익스트라 100×60 굴에서 0.1ms(릴리스 직접 잼). 화면의 사람 판정은 아직.
   방을 넘는 쫓기(2026-12-02): 1차 — nail-under-the-roots 0321(2D 격자 6,000칸, 방 스물다섯). 거리 지도를 "쫓는 적이 있을 때만, 플레이어의 칸·문·상자 수가
@@ -117,3 +117,4 @@ sources:
 - [근접 평타·모으기 공격의 손맛](melee-light-and-charged-attack-feel.md) — 예고 면·"언제"는 "어디로" 안에·적 준비 동작
 - [근접 주인공의 원거리 보스](ranged-boss-for-melee-player.md) — 표시 끝 = 판정
 - [탑다운 모험 구조](adventure-field-and-procedural-dungeon.md) — 격자 하나·방 그래프
+- [탑다운 2D의 높낮이](top-down-elevation-levels.md) — 단·턱·비탈의 선례와 가장 작게 만드는 꼴
