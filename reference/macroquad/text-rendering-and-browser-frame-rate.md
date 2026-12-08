@@ -4,8 +4,11 @@ type: reference
 tags: [macroquad, wasm, performance, safari, fonts, gamedev]
 status: draft
 created: 2026-10-25
-updated: 2026-11-24
+updated: 2026-12-08
 verified: |
+  직접 측정(2026-12-08, Knellroot 0337, 헤드리스 Chromium — rAF를 감싸 같은 프레임의 rAF 시각 · `Date.now()` · `performance.now()`를 적음):
+  rAF 시각의 차는 16.67ms의 정수배(83.3 · 100.0 · 116.7 …), 콜백이 불린 때는 rAF 시각보다 1.5~16ms 늦음(가운데 8.8 · 표준편차 4.9ms — 무거운 판).
+  가벼운 60fps 장면의 프레임 시간 흔들림(지난 프레임과의 차의 크기)은 엔진 시계 0.72ms, rAF 시각 0.08ms.
   1차 출처로 확인(2026-10-25, macroquad 0.4.16 quad_gl.rs `varying lowp vec2 uv`, text.rs `ceil(font_size × dpi)`, 헤드리스 texImage2D 세기): dpi 2.625에서 화면 크기로 구우면 4096², ceil 규칙으로 24px로 구우면 1024². Android Chrome 검은 글자가 lowp 때문이라는 것은 추정(실기기 확인 전).
   직접 측정(2026-11-04, Knellroot 0049, 헤드리스 Chromium + texImage2D 감싸기): 고운바탕(벡터) 화면 크기 굽기 + 두 언어 × 1·2·3배 미리 굽기 = 915×412@2.625 4096², 1280×720 4096², 1920×969 8192². 56px 상한 + 본문만 미리 굽기 뒤 각각 1024²(게임 중 2048²)·2048²·1024², 지워진 텍스처 경고 0. 실기기 검은 글자가 사라졌는지는 아직 확인 못 함.
   1차 출처로 확인(2026-10-25, macroquad 0.4 소스 text/atlas.rs + 헤드리스 콘솔): 그리는 도중 넘치면 텍스처를 지웠다 새로 만들어 같은 프레임 글이 지워진 ID를 본다, ASCII·두 배 크기를 함께 미리 구우면 경고가 사라진다.
@@ -41,7 +44,12 @@ macroquad는 글자를 **`font_size × dpi` 크기로 구워** 아틀라스에 �
 - **미리 굽기**: 언어 표의 모든 글자를 이어 붙인 문자열을 한 번 `measure_text` → 굽기만 하고 올리기는 다음 그리기에서 한 번. 언어·배율·dpi가 바뀌면 다시. 12px 글자면 수백 자도 1024²에 넉넉하다.
 - **브라우저 프레임레이트**: Safari는 저전력 모드(맥북 배터리 기본값, iPhone 저전력)에서 rAF를 30fps로 낮춘다(의도된 동작). ProMotion 120Hz도 설정에 따라 60에 묶인다. 고정 타임스텝 + 보간이면 속도는 그대로지만 눈에는 끊겨 보인다 — 게임 쪽에서 고칠 수 없으니 "전원을 꽂고 비교"가 먼저다.
 - **WebGL 컨텍스트 기본값**: 번들(`mq_js_bundle.js`)은 `canvas.getContext("webgl")`/`("webgl2")`를 옵션 없이 부른다 → 브라우저 기본값 `antialias: true`, `alpha: true`. `high_dpi: true`면 아이폰(dpr 3)에서 캔버스가 2532×1170이고 매 프레임 4배 샘플을 칠하고 합친다. 도트 게임엔 쓸모가 없으니 `index.html`에서 번들보다 먼저 `HTMLCanvasElement.prototype.getContext`를 감싸 `{antialias:false, alpha:false, powerPreference:"high-performance"}`를 끼운다(번들 복사본은 그대로). 헤드리스 Chromium(같은 조건, 3초)에서 그린 프레임 62 → 144(2026-10-25, 실제 iPhone 측정은 아님).
-- **시계**: miniquad 웹의 `now()`는 `Date.now()/1000`(ms 단위, 벽시계). 프레임 시간이 1ms씩 흔들리는 정도는 누적기 + 보간이 흡수한다.
+- **시계**: miniquad 웹의 `now()`는 `Date.now()/1000`(ms 단위, 벽시계)이고 macroquad의 `get_frame_time()`은 그것을 **rAF 콜백이 불린
+  때** 읽은 차다. 브라우저가 rAF에 넘기는 시각은 화면의 박자(60Hz면 정확히 16.67ms 격자)인데 콜백은 그보다 늦게 불린다 — 가벼운 판은
+  1ms 눈금의 흔들림(0.7ms)뿐이지만 무거운 판은 몇 ms다. 누적기 + 보간은 이 흔들림을 **흡수하지 않고 걸음에 옮긴다**(예전에 "흡수한다"고
+  적었던 것을 바로잡는다) — 화면 전체가 고르게 흐르는 시점에서 끊김으로 보인다. 고치기: 번들의 `animation` 고리를 감싼 페이지 쪽
+  함수가 받는 `t`를 전역에 적고 플러그인 import로 게임에 넘겨 프레임 시간을 그 차로 잰다(번들은 고치지 않는다) + 박자에 맞추기 —
+  [고정 타임스텝](../../concepts/fixed-timestep-and-hitstop.md).
 
 ## 왜?
 - 텍스처 전체 올리기는 구현이 단순하지만 글자가 자주 새로 생기는 UI(타자 효과, 숫자·시간, 다국어)에서 비용이 글자 수 × 아틀라스 크기가 된다. 브라우저마다 올리기 경로의 속도가 달라(Safari가 느린 사례가 있다) 같은 코드가 한 브라우저에서만 버벅인다.
