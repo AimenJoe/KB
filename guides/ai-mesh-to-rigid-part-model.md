@@ -4,7 +4,7 @@ type: guide
 tags: [3d, ai-assets, blender, gltf, animation, gamedev, art-pipeline]
 status: draft
 created: 2026-11-04
-updated: 2026-11-18
+updated: 2026-12-08
 verified: |
   1차(직접, 2026-11-05, Knellroot 문지기 v2): Meshy 7.1 결과(삼각형 31만·정점 17만)를 같은 변환(10번 줄여 보는 이분 탐색 + 굽기)에 넣으니 30분(CPU 한 개) —
   방랑자(6 Lite, 10만)의 몇 배. 부위로 자르면 이음매에서 정점이 갈려 2,192 → 2,462. 밝은 회색 돌 텍스처는 어두운 장면에서 혼자 떠서 채도 낮은 칸만 어둡게 했다.
@@ -103,6 +103,7 @@ Meshy 같은 이미지 → 3D 서비스는 수만~십만 삼각형의 한 덩어
 - 무료 플랜 약관(다운로드 수·버전 제한, CC BY 표기)을 받기 전에 확인한다([작게 보이는 로우폴리 모델](../concepts/readable-low-poly-models.md) verified).
 
 ## 관련 노트
+- [Meshy API v2](../reference/assets/meshy-api-v2.md) — 2026-12부터: 촘촘한 메시를 받아 줄이는 대신 삼각형 수를 정해 받는 저폴리 전용 모델이 있다(값 절반, 부위가 이어지지 않은 조각으로 온다 — 이 가이드의 "줄이기" · "면 자리로 자르기"가 가벼워진다)
 - [레트로 3D 모델 파이프라인 — Blockbench → glTF](../reference/assets/retro-3d-models-blockbench-gltf.md)
 - [작게 보이는 로우폴리 모델을 읽히게](../concepts/readable-low-poly-models.md)
 - [이미지 생성 모델로 게임 일러스트 그리기](image-model-for-game-illustrations.md)
