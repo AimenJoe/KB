@@ -4,8 +4,9 @@ type: reference
 tags: [macroquad, audio, rust, wasm, android]
 status: verified
 created: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-08
 verified: |
+  1차 출처 + 직접 측정(2026-12-08, knellroot 0334): macroquad 0.4.16 audio.rs의 웹 `load_sound_from_bytes`는 풀릴 때까지 `next_frame().await`로 기다린다 — 소리 160개쯤을 차례로 부르면 헤드리스 Chromium에서 2.65초, 퓨처를 한꺼번에 걸면 0.2초쯤.
   1차 출처로 확인(2026-10-26): quad-snd 0.2.8 소스(Cargo.toml: 네이티브는 audrey `wav`·`ogg_vorbis`만,
   mixer.rs load_samples_from_file: 통째로 f32 스테레오로 풀고 44100이 아니면 nearest-neighbor 리샘플),
   macroquad 0.4.16 audio.rs(PlaySoundParams = looped·volume, set_sound_volume·stop_sound).
@@ -58,6 +59,7 @@ macroquad 0.4의 `audio` feature는 quad-snd 0.2를 쓴다.
   if co.is_done() { slot = co.retrieve().flatten(); }
   ```
 - **네이티브는 푸는 동안 멈칫한다**(위 측정: 1분 48초에 약 0.2초, 휴대 기기는 더 걸린다). 다른 스레드로 넘길 수 없으니, 장소가 바뀌는 검은 화면에서 읽히게 짜고, 싸움 한가운데서 갑자기 필요한 곡(보스)은 미리 읽어 쥐고 있는다.
+- **웹에서 소리를 차례로 `await`하지 않는다**: `load_sound_from_bytes`(웹)는 브라우저의 `decodeAudioData`가 끝날 때까지 프레임을 한 번씩 넘기며 기다린다 — 차례로 부르면 소리 하나에 적어도 한 프레임이라 수가 곧 로딩 시간이다(160개 ≈ 2.6초, 기기가 빨라도 같다). 퓨처를 다 만들어 `Box::pin`하고 한 `std::future::poll_fn`에서 같이 돌린다(끝난 것은 건너뛰고, 결과는 건 순서로) — 자세한 것은 [WASM 빌드 노트의 "로딩 화면"](wasm-build.md).
 - 웹의 AudioContext는 사용자 제스처 뒤에야 시작한다(번들이 첫 클릭에서 resume, [고정 타임스텝 노트](../../concepts/fixed-timestep-and-hitstop.md)).
 
 ## 왜?

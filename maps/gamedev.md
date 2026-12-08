@@ -36,6 +36,7 @@ updated: 2026-12-01
 - [화면이 습작처럼 보일 때 — 대비 예산](../concepts/screen-contrast-budget.md) — 재는 것(밝기 분포·구역별 경계 밀도·가장 센 대비·흐려 보기, 앞·뒤는 상대 대비로), 고치는 순서(바탕을 조용하게 → 빛 : 그늘 2.5배와 또렷한 그림자 → 톤·번짐·가장자리), 후처리는 내부 해상도에서 한 번
 - [Path of Exile 렌더러 — Sannikov의 발표·논문](../reference/rendering/path-of-exile-renderer-sannikov.md) — 화면에 무엇이 떠 있든 값이 같은 기법(화면 공간 그림자·GI → Radiance Cascades: 가까이는 자리·멀리는 방향 해상도), 상자 빛(전단 투영 섀도 맵), 컷아웃(스텐실 구멍), 접촉 지우기, 스플라인 조회 텍스처, 덫·여러 겹 집기, 작은 포워드 렌더러로 옮기는 싼 판
 - [표면 결과 텍스처](../reference/rendering/surface-texture-and-tiling.md) — 결이 그 거리에서 읽히나(큰 덩어리·쉬는 자리) → 가장자리 값 규칙(틈 어둡게·모서리 한 줄 밝게·속 조금 밝게) → 되풀이 깨기(칸 어긋남 4·보로노이 9·번호 섞기 2·육각 타일링 3표본: γ 7·β 0.6·r 0.65~0.75), 좌표 없이 두 축·세 축, 걸러진 셈하는 선, 텍셀 밀도, 작은 렌더러로 옮기는 싼 판
+- [화면 기법을 쌓을 때의 값](../guides/render-stack-cost-and-quality-governor.md) — 하나씩 재면 다 흔들림 안이고 합은 두 배: 묶음 전체의 켬/끔으로 잰다, 공짜(겹친 읽기 · 몫이 0에 가까운 표본)부터, 못 지키는 기기는 스스로 내려놓게(내린 것을 확인하고 아니면 잠근다 · 죽은 단계는 건너뛴다)
 - [스타일라이즈드 물이 물로 읽히게 하는 단서](../concepts/stylized-water-readability.md) — 무늬가 아니라 단서 넷(깊이 색 띠·물가의 흰 선·이어진 물빛 그물·몸 둘레 고리), 물가 거리는 굽는 때 정점에(곧은 값), 곧은 보로노이는 돌바닥·닫힌 칸은 그물망, 기법보다 "무엇이 읽히게 하나"가 먼저
 - [AI 3D 메시를 작은 게임용 강체 부위 모델로](../guides/ai-mesh-to-rigid-part-model.md) — Meshy 메시: 정점 합치기 → 줄이기 → 새 UV에 색 굽기 → 면 자리로 부위 자르기 → 기존 뼈·동작, Blender 굽기가 검게 나오는 두 원인 · 비스듬한 부위는 텍스처 색으로 자르기·텍스처에만 있는 눈·자른 뒤 부위마다 법선 재검사·그늘 굽힘 주의
 - [AI 리깅·동작을 작은 게임의 스킨 모델로](../guides/ai-rigged-motions-to-skinned-game-model.md) — 같은 뼈대의 파일 여럿 모으기 → 원본 구간을 게임 이름에(길이는 게임 시간, 손 속도 봉우리를 닿는 순간에) → 엉덩이 수평 이동 빼기 → RDP 키 줄이기(glTF JSON은 채널 수에 비례) · 스킨 마디는 크기 0으로 안 숨는다
@@ -127,7 +128,7 @@ updated: 2026-12-01
   - [macroquad iOS 빌드](../reference/macroquad/ios-build.md) — macOS 러너로 서명 안 한 .ipa, Info.plist 최소 키, 샌드박스 저장 자리, 서명 갈림길(무료 7일 / $99 TestFlight), 패드는 gilrs에 iOS 없음 → GameController 직접
   - [macroquad PC 빌드](../reference/macroquad/desktop-build.md) — Windows·macOS(겸용 .app, lipo 뒤 임시 서명)·Linux(libudev-dev) 묶음, 에셋 경로를 실행 파일 기준으로(데스크톱은 작업 폴더 기준이라 바로가기로 켜면 못 찾는다), 공증
   - [버전 올리기 = 릴리스](../reference/github-actions/release-from-version-bump.md) — 본문 파일이 스위치, CI가 태그·APK·Release
-  - [WASM 빌드와 JS 번들](../reference/macroquad/wasm-build.md) — 번들 버전 계약, 에셋 로딩, 정수로 주고받는 내 플러그인(localStorage 설정 저장), 번들을 고치지 않는 로딩 화면
+  - [WASM 빌드와 JS 번들](../reference/macroquad/wasm-build.md) — 번들 버전 계약, 에셋 로딩, 정수로 주고받는 내 플러그인(localStorage 설정 저장), 번들을 고치지 않는 로딩 화면(막대가 끝에서 서지 않게 — 시작의 단계 · 합성 스레드가 굴리는 움직임 · 화면 송출로 재기)
   - [소리(quad-snd)](../reference/macroquad/audio.md) — 네이티브 wav·ogg만·통째로 f32 44.1kHz(1분 ≈ 21MB)·가까운 점 리샘플·음높이 없음, 웹 mp3/네이티브 ogg, 교차는 직접, 들을 때 읽고 놓기(네이티브는 푸는 동안 멈칫)
   - [앱이 백그라운드로 갈 때](../reference/macroquad/app-lifecycle-background.md) — 엔진은 최소화 사건만(소리 멈춤은 Android뿐), 게임이 일시정지 + 적기, 웹은 createGain을 감싸 AudioContext suspend/resume, 헤드리스 시험법
   - [정적 WASM 호스팅](../concepts/static-wasm-hosting.md) — 왜 번들러가 없어도 되는가
