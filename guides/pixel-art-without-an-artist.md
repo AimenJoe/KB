@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-24
 updated: 2026-12-08
 verified: |
-  1차(2026-12-08, 팩 예제 화면과 후보 일곱의 라이선스): Sunnyside itch 페이지의 예제 화면(GameMaker 방·홍보 그림)을 직접 내려받아 보고, 시트만 보고 그린 nail 언덕(숲 = 무늬 바탕 + 나무 한 줄, 숲 앞줄 밑동이 흙 앞면 위)과 비교 → 겹쳐 선 숲·벼랑 위 숲·차분한 풀밭으로 고쳐 헤드리스 화면으로 확인(nail 0345). 후보 일곱(Tiny Swords·Cainos Basic·Pixel Crawler·Super Pixel Effects Gigapack·Super Retro Ranch·Farm RPG·Forest Nature Pack)의 라이선스는 각 itch 페이지 원문(Pixel Crawler는 페이지가 거는 약관 PDF)을 그날 읽은 것 — 바뀔 수 있으니 받을 때 압축 안 라이선스를 다시 읽는다. Super Retro Ranch는 유료판 약관 원문이 페이지에 없어 못 봤다(무료는 상업 불가라는 페이지 글만).
+  1차(2026-12-08, 팩 예제 화면과 후보 일곱의 라이선스): Sunnyside itch 페이지의 예제 화면(GameMaker 방·홍보 그림)을 직접 내려받아 보고, 시트만 보고 그린 nail 언덕(숲 = 무늬 바탕 + 나무 한 줄, 숲 앞줄 밑동이 흙 앞면 위)과 비교 → 겹쳐 선 숲·벼랑 위 숲·차분한 풀밭으로 고쳐 헤드리스 화면으로 확인(nail 0345). 후보 일곱(Tiny Swords·Cainos Basic·Pixel Crawler·Super Pixel Effects Gigapack·Super Retro Ranch·Farm RPG·Forest Nature Pack)의 라이선스는 각 itch 페이지 원문(Pixel Crawler는 페이지가 거는 약관 PDF)을 그날 읽은 것 — 바뀔 수 있으니 받을 때 압축 안 라이선스를 다시 읽는다. Super Retro Ranch는 유료판 약관 원문이 페이지에 없어 못 봤다. 같은 날 무료판 일곱을 받아 압축 안 라이선스 파일을 직접 읽었다(Gigapack `license.txt` 요약 — 그것이 가리키는 전체 원문 untiedgames.com/files/license.txt는 503으로 못 읽음, Pixel Crawler `Terms.txt`, Super Retro Ranch 무료판 파일, Farm RPG·Tiny Swords·Cainos는 파일 없음). Gigapack small 판 크기는 107종 프레임을 스크립트로 재서 셌다.
   1차(2026-11-30, 작은 빛나는 줍는 것을 그림으로: nail-under-the-roots에서 직접 구현·헤드리스 화면 비교 — 보통 섞기 덧칠은 올리브 덩어리, 더하기 패스 + 테두리 걷기 + 6×5로 줄이기에서 빛으로 읽힘). 렌더 타깃 알파가 깎여 어두워진다는 설명은 관찰에 맞춘 추정(블렌드 설정은 안 읽음).
   1차(2026-10-29, nail 0230 R17): 변환기 9개·시트 24장 재현 검사 스크립트, 색표 접기 순서가 도토 8점을 바꾼 것과 고친 뒤 24장 모두 같음을 직접 확인.
   1차 출처로 확인(2026-10-29, 동작을 따로 더 받기: nail-under-the-roots 0229 직접 구현 — 이웃·보스·플레이어블 여섯의 걷기·깡충 네 칸을 한 줄 시트로 따로 받아 원래 시트 끝에 붙이고, 확대 미리보기·헤드리스 게임 화면·공식 페이지 띠로 확인. 이미 만든 다섯 시트를 다시 만들어 같음 확인).
@@ -114,6 +114,16 @@ sources:
 | [Forest Nature Pack](https://toffeecraft.itch.io/forest-nature-pack) (ToffeeCraft) | 나무 32칸 안팎, 올리브·디더 | 무료판 **개인용만**, 상업은 유료판 |
 | [Tiny Swords](https://pixelfrog-assets.itch.io/tiny-swords) (Pixel Frog) | 격자 **64px**, 높낮이·계단 타일 | 상업 가능, 수정 가능, 크레딧 불필요, 재배포·재판매·재포장 금지 |
 | [Pixel Art Top Down Basic](https://cainos.itch.io/pixel-art-top-down-basic) (Cainos) | **32px**, 외곽선 없는 부드러운 명암 | 상업 가능, 수정 가능, 크레딧 불필요, 재배포·재판매 금지 |
+
+같은 날 무료판 일곱을 받아 **압축 안의 라이선스 파일**로 다시 본 것(페이지 글과 다르면 이쪽이 먼저):
+- Gigapack 무료판 `license.txt`: 상업 가능, **크레딧 넣어 달라**("Will Tice / unTied Games"), **AI 학습 금지**, 압축 내용을 게임 밖에 공개 배포 금지(게임에 묶어 내는 것은 됨 → 공개 레포에 원본을 넣지 않는다), 게임 엔진·제작 도구에 묶어 배포 금지. 전체 원문은 `untiedgames.com/files/license.txt`를 가리키는데 그날 503이라 못 읽었다.
+- Pixel Crawler `Terms.txt`: 페이지 PDF와 같다(상업 가능·수정 가능·크레딧 불필요·에셋 판매 금지, AI 조항 없음).
+- Super Retro Ranch 무료판 `License_SuperRetroRanch_FreeTier.txt`: **비상업만**, NFT·메타버스·"IA" 프로젝트 금지.
+- Farm RPG 무료판(Tiny): 라이선스 파일이 **없다** — 조건이 없으면 상업에 쓰지 않는다.
+- Tiny Swords·Cainos: 압축 안에 라이선스 파일이 없다(페이지 글뿐). Tiny Swords 옛 판은 올린 파일 이름에만 "CC0"가 붙어 있다 — 이름만으로 CC0라 믿지 않는다.
+- 결론: 일곱 가운데 무료판으로 상업에 쓰고 16px에 맞는 것은 Gigapack·Pixel Crawler 둘.
+
+효과 팩은 **"small" 판도 크기를 재 본다**: Gigapack 무료판 107종의 small 판(보이는 픽셀 최대 가로·세로)은 24px 이하 12종·32px 이하 24종·48px 이하 36종·그보다 큰 것 35종이었다. 키 23px 캐릭터에 얹으면 32px를 넘는 것은 맞은 적보다 크다. 도트 효과는 줄이면 깨지니, 내부 해상도가 작은 게임(320×180)은 작은 것만 고른다 — 이름의 "small"은 그 팩 안에서 작다는 뜻일 뿐이다.
 
 고르는 기준: (1) 바닥·벽 타일과 소품이 먼저(방이 게임의 80%), (2) 적 템플릿이 있으면 팔레트를 맞춰 동물로 고친다, (3) 팔레트가 좁은 팩이 섞어 쓰기 쉽다. 두더지 주인공은 어차피 직접 그려야 하니 팩의 팔레트·해상도에 맞춰 그린다.
 
