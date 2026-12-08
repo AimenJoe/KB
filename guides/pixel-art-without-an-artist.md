@@ -4,8 +4,9 @@ type: guide
 tags: [gamedev, pixel-art, assets, licensing, solo-dev]
 status: draft
 created: 2026-10-24
-updated: 2026-11-30
+updated: 2026-12-08
 verified: |
+  1차(2026-12-08, 팩 예제 화면과 후보 일곱의 라이선스): Sunnyside itch 페이지의 예제 화면(GameMaker 방·홍보 그림)을 직접 내려받아 보고, 시트만 보고 그린 nail 언덕(숲 = 무늬 바탕 + 나무 한 줄, 숲 앞줄 밑동이 흙 앞면 위)과 비교 → 겹쳐 선 숲·벼랑 위 숲·차분한 풀밭으로 고쳐 헤드리스 화면으로 확인(nail 0345). 후보 일곱(Tiny Swords·Cainos Basic·Pixel Crawler·Super Pixel Effects Gigapack·Super Retro Ranch·Farm RPG·Forest Nature Pack)의 라이선스는 각 itch 페이지 원문(Pixel Crawler는 페이지가 거는 약관 PDF)을 그날 읽은 것 — 바뀔 수 있으니 받을 때 압축 안 라이선스를 다시 읽는다. Super Retro Ranch는 유료판 약관 원문이 페이지에 없어 못 봤다(무료는 상업 불가라는 페이지 글만).
   1차(2026-11-30, 작은 빛나는 줍는 것을 그림으로: nail-under-the-roots에서 직접 구현·헤드리스 화면 비교 — 보통 섞기 덧칠은 올리브 덩어리, 더하기 패스 + 테두리 걷기 + 6×5로 줄이기에서 빛으로 읽힘). 렌더 타깃 알파가 깎여 어두워진다는 설명은 관찰에 맞춘 추정(블렌드 설정은 안 읽음).
   1차(2026-10-29, nail 0230 R17): 변환기 9개·시트 24장 재현 검사 스크립트, 색표 접기 순서가 도토 8점을 바꾼 것과 고친 뒤 24장 모두 같음을 직접 확인.
   1차 출처로 확인(2026-10-29, 동작을 따로 더 받기: nail-under-the-roots 0229 직접 구현 — 이웃·보스·플레이어블 여섯의 걷기·깡충 네 칸을 한 줄 시트로 따로 받아 원래 시트 끝에 붙이고, 확대 미리보기·헤드리스 게임 화면·공식 페이지 띠로 확인. 이미 만든 다섯 시트를 다시 만들어 같음 확인).
@@ -57,6 +58,13 @@ sources:
   - https://www.gigazine.net/gsc_news/en/20260516-spritefusion-pixel-snapper
   - https://bugnet.io/blog/how-to-make-pixel-art-that-reads-clearly
   - https://itch.io/post/6088252
+  - https://cainos.itch.io/pixel-art-top-down-basic
+  - https://pixelfrog-assets.itch.io/tiny-swords
+  - https://toffeecraft.itch.io/forest-nature-pack
+  - https://anokolisa.itch.io/free-pixel-art-asset-pack-topdown-tileset-rpg-16x16-sprites
+  - https://farm-animal.itch.io/farm
+  - https://maevedevs.itch.io/farm-rpg
+  - https://untiedgames.itch.io/super-pixel-effects-gigapack
 ---
 
 # 그림 못 그려도 도트 게임 만들기
@@ -79,6 +87,7 @@ sources:
 
 ## 함정
 - **새 그림이 필요하면 이미 쓰는 에셋부터 뒤진다**: 팩 하나를 쓰고 있으면 그 팩에 비슷한 것(물·벽·소품)이 대개 있고, 그림체·팔레트가 저절로 맞는다. 색만 장소에 맞게 옮긴다(밝은 호수 물 → 굴의 짙은 청록, 무늬는 그대로). 없을 때만 비슷한 분위기의 외부 에셋을 찾고(CC0 먼저), 후보는 **실제 게임 화면에 얹은 시안**으로 비교한다 — 타일 한 장만 보면 고르기 어렵다(nail-under-the-roots 물살, 2026-11-03: 코드로 그린 네모 띠가 "못생겼다" → 쓰던 Sunnyside 물 타일을 굴 색으로 + 구불구불한 물가).
+- **시트만 펼쳐 보지 말고 팩의 예제·미리보기 화면을 같이 본다**: 타일 시트는 조각이고, 그 조각을 숲·벼랑·길로 어떻게 짜는지는 작가가 그 팩으로 만든 장면(itch 미리보기, 데모, 에디터 화면)에 있다. 시트만 보고 짜면 조각은 맞아도 장면이 어색하다(nail 언덕, 2026-12-08: 숲을 잎 무늬 바탕 + 나무 한 줄로 짰는데, 예제 화면의 숲은 둥근 나무를 엇갈려 겹겹이 세운 덩어리였고, 높은 단의 숲은 벼랑 위 풀밭에 서서 흙 앞면이 트여 있었다. 풀밭도 예제는 넓게 비어 있었다). 후보 팩을 고를 때도 예제 화면이 규격(16/32/64px)·명암 톤·외곽선을 시트보다 빨리 말해 준다.
 - 팩 여러 개를 섞으면 해상도가 같아도 **팔레트와 외곽선 스타일**(검은 외곽선 유무, 선 두께)이 달라 어색하다. 섞어야 하면 팔레트를 메인 팩 것으로 재매핑한다.
 - 캐릭터 후보(해금 캐릭터 등)는 세계관으로 먼저 정하지 말고 **쓸 수 있는 팩에 그 동물·직업이 있는지**로 먼저 거른다.
 - 무료 팩은 작가가 라이선스를 바꾸거나 내릴 수 있다. 받은 시점의 라이선스 파일을 함께 보관한다.
@@ -93,6 +102,18 @@ sources:
 | [Sunnyside World](https://danieldiggle.itch.io/sunnyside) (danieldiggle) | 타일셋, 사람·고블린 20동작 | **원문 확인(V1, 2026-10-25)**: 무료·상업 사용, 수정 가능, 크레딧 불필요. 재배포는 튜토리얼·교육 과정에 링크와 함께만. 수정해도 재포장·재판매 금지(NFT 포함). AI 학습 금지. Name your own price. 동물 없음 → 공개 레포엔 넣지 않는다 |
 | [Gridwright Animals & Pets](https://v3su.itch.io/animals-pets-16x16-pixel-art-top-down-sprites) | 15종 32마리 탑다운 동물(고슴도치 포함), 4방향 | "Royalty Free" 표기, 원문 미확인 |
 | [Animal Asset Pack 16×16](https://deepdivegamestudio.itch.io/animalassetpack) (DeepDive) | 45종 동물 스프라이트, 판타지·로그라이크 톤 | Name your own price, 원문 미확인 |
+
+2026-12-08 후보 일곱(페이지 원문 + 예제 화면, 2026-12-08 기준 — 받을 때 다시 확인):
+
+| 팩 | 규격·톤 | 라이선스 요점 |
+|---|---|---|
+| [Super Pixel Effects Gigapack](https://untiedgames.itch.io/super-pixel-effects-gigapack) (unTied Games) | 효과 애니메이션, 큰·작은 두 크기, 밝은 색 | 상업 가능, **크레딧 필요**, 에셋 자체 재판매 금지. 무료판 107종, 유료판 추가 |
+| [Farm RPG](https://maevedevs.itch.io/farm-rpg) (Maeve Devs) | 16px 타일·32칸 사람, 동물·곤충 많음 | 정식판: 상업 가능, 수정 가능, 재배포·재판매 금지, NFT 금지, **AI 학습 금지**, 크레딧 선택. 무료판 조건은 따로 안 적힘 |
+| [Super Retro Ranch](https://farm-animal.itch.io/farm) (Gif) | 16px, Sunnyside와 닮은 밝은 농장 | 무료 샘플 **상업 불가**, 유료판에 상업 라이선스(원문은 페이지에 없음) |
+| [Pixel Crawler Free](https://anokolisa.itch.io/free-pixel-art-asset-pack-topdown-tileset-rpg-16x16-sprites) (Anokolisa) | 16px, 어둡고 촘촘, 진한 외곽선 | 약관 PDF: 상업 포함 모든 프로젝트, 수정 가능, 크레딧 불필요, 에셋 판매 금지. AI 조항 없음 |
+| [Forest Nature Pack](https://toffeecraft.itch.io/forest-nature-pack) (ToffeeCraft) | 나무 32칸 안팎, 올리브·디더 | 무료판 **개인용만**, 상업은 유료판 |
+| [Tiny Swords](https://pixelfrog-assets.itch.io/tiny-swords) (Pixel Frog) | 격자 **64px**, 높낮이·계단 타일 | 상업 가능, 수정 가능, 크레딧 불필요, 재배포·재판매·재포장 금지 |
+| [Pixel Art Top Down Basic](https://cainos.itch.io/pixel-art-top-down-basic) (Cainos) | **32px**, 외곽선 없는 부드러운 명암 | 상업 가능, 수정 가능, 크레딧 불필요, 재배포·재판매 금지 |
 
 고르는 기준: (1) 바닥·벽 타일과 소품이 먼저(방이 게임의 80%), (2) 적 템플릿이 있으면 팔레트를 맞춰 동물로 고친다, (3) 팔레트가 좁은 팩이 섞어 쓰기 쉽다. 두더지 주인공은 어차피 직접 그려야 하니 팩의 팔레트·해상도에 맞춰 그린다.
 
