@@ -4,7 +4,7 @@ type: guide
 tags: [gamedev, audio, assets, licensing, solo-dev]
 status: draft
 created: 2026-10-26
-updated: 2026-10-29
+updated: 2026-12-09
 verified: |
   1차 출처로 확인(2026-10-26, nail-under-the-roots 0081 직접 실행):
   - 라이선스: Kenney Interface Sounds·Impact Sounds·RPG Audio 팩 안 License.txt가 CC0 1.0이고 크레딧은 의무 아님.
@@ -30,6 +30,7 @@ verified: |
   - 물방울 고리(드문 봉우리)를 RMS 목표로 올리고 리미터를 걸면 가장 깊게 −10.9dB, 13%를 눌렀다 → 봉우리에서 멈추게 바꿨다.
     3초 새소리 조각을 24초 바탕에 흩으면 바탕 평균이 낮아 같은 문제가 난다 → 크기는 조각으로 잰다.
   - 헤드리스 Chromium에서 장소마다 곡·환경음 파일이 200으로 읽히는지(필드 = 새 필드 곡 + 들판, 쉼터 = 새 쉼터 곡 + 굴, 2단계 보스 = 2단계 곡).
+  1차 출처로 확인(2026-12-09, nail-under-the-roots 0362 직접 실행): OpenGameArt "40 CC0 water / splash / slime SFX"(rubberduck)·"Ocean splash"(Thimras) 페이지 라이선스 칸이 CC0 하나뿐, zip 안에 readme 없음. CC0 + 효과음으로 거른 "splash" 검색에서 후보 18개를 숫자로 재 짧은 첨벙(봉우리 30ms 안·활성 0.5초·무게중심 3~4kHz)과 큰 첨벙(1.4초·1.6kHz·300Hz 위 72%)을 골랐다. 헤드리스 Chromium에서 두 파일이 재생되는 것(버퍼 길이 0.546·1.419초) 확인.
   확인 못 함: 사람 귀의 판정(Claude는 듣지 못한다), 실기 스피커.
   1차(2026-11-14, Knellroot 0175 직접 계산·단위 시험): 합성한 종의 으뜸이 147Hz라 겹이 73~294Hz에 몰려, 300Hz 1차 고역 통과 뒤 에너지 몫이 0.2였다(사장 판정 "화면 표시만 되고 잘 안 들려"). 으뜸을 294Hz로 올리고 위 겹 셋을 더하니 0.58. 실기에서 들리는지는 사람 판정 전.
   2차 출처만 있음: 폰 스피커는 저음을 거의 못 낸다(리뷰 측정 예: iPhone 7 Plus 450Hz 아래 −10dB, HTC One 230Hz부터 떨어짐).
@@ -44,6 +45,8 @@ sources:
   - https://opengameart.org/content/snowfall
   - https://opengameart.org/content/hot-springs-town
   - https://opengameart.org/content/dripping-water-loop
+  - https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+  - https://opengameart.org/content/ocean-splash
   - https://creativecommons.org/publicdomain/zero/1.0/
 ---
 
@@ -55,6 +58,7 @@ CC0 팩(효과음은 Kenney, 음악은 OpenGameArt의 CC0 곡)에서 고른다. 
 ## 본문
 ### 1. 출처
 - 효과음: Kenney의 오디오 팩(Interface·Impact·RPG). 팩마다 `License.txt`가 들어 있다. **받은 파일 안의 라이선스 글**을 읽고 기록한다(페이지 문구는 바뀔 수 있다).
+- 효과음이 Kenney 팩에 없으면(물소리 등) OpenGameArt 고급 검색에서 종류 "Sound Effect" + 라이선스 "CC0"로 거른다(`art-search-advanced?keys=<낱말>&field_art_type_tid[]=13&field_art_licenses_tid[]=4`).
 - 음악: OpenGameArt에서 라이선스를 CC0로 걸러 찾는다. 페이지의 라이선스 칸과 작가 이름을 적는다. 크레딧 의무가 없어도 남긴다. 받은 묶음 안의 readme가 크레딧을 부탁하면 그것도 적는다(법적 의무는 아니어도 지킨다).
 - 악기 섞기: 한 게임에 칩튠과 어쿠스틱(피아노·바이올린)을 섞을 때는 **장소의 성격으로 나눈다**(쉬는 곳 = 어쿠스틱, 싸우는 곳 = 칩튠). 장소가 바뀔 때 기분도 바뀌고, 섞임이 실수처럼 들리지 않는다.
 - 원본 팩은 커밋하지 않는다(용량). 산출물과 **어디서 받았는지 + 어느 파일에서 만들었는지**만 남긴다(게임의 에셋 라이선스 표).
