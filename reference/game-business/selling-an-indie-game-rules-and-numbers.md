@@ -4,8 +4,10 @@ type: reference
 tags: [gamedev, marketing, steam, business, legal, ai-image, itch-io, epic]
 status: draft
 created: 2026-10-29
-updated: 2026-11-23
+updated: 2026-12-10
 verified: |
+  2026-12-10 더함(Epic 등급·IARC 참여 기관): Epic "Ratings on the Epic Games Store"·"IARC Ratings"·"Manage Regions and Ratings"와 globalratings.com "IARC Ratings Definitions"를 헤드리스 브라우저로 원문 읽음.
+  포털 화면(스토어 설정의 등급 칸들, 인증서 관리 경고, 고를 수 있는 지역)은 사장 스크린숏으로만 봄. 포털의 GCAM·IGRS·MRO 칸은 Epic 문서의 지원 목록에 아직 없고, MRO가 어느 나라 기관인지·포털의 GCAM/IGRS 칸이 IARC 등급과 어떻게 이어지는지는 확인 못 함.
   2026-11-23 더함(Microsoft Store): 개인 개발자 등록 무료(Windows 개발자 블로그 2025-09-10 — storedeveloper.microsoft.com 새 경로에서만, 옛 경로·일부 시장은 아직 유료),
   회사 계정 $99 없앰(같은 블로그 2026-05-07), MSIX는 상점이 서명·MSI/EXE는 직접 서명 + 호스팅, 등급 화면에서 기존 IARC/Global Rating ID 가져오기 — 모두 Microsoft 원문(1차).
   계정을 실제로 만들거나 제출해 보지는 않았다.
@@ -63,6 +65,9 @@ sources:
   - https://dev.epicgames.com/docs/epic-games-store/requirements-guidelines/content-ratings/game-rating-korea
   - https://dev.epicgames.com/docs/epic-games-store/requirements-guidelines/content-ratings/pricing-overview
   - https://dev.epicgames.com/docs/epic-games-store/requirements-guidelines/content-ratings/iarc-ratings
+  - https://dev.epicgames.com/docs/epic-games-store/requirements-guidelines/content-ratings/ratings-overview
+  - https://dev.epicgames.com/docs/epic-games-store/store-presence/regions-ratings
+  - https://www.globalratings.com/ratings-definitions/
   - https://dev.epicgames.com/docs/epic-games-store/services/epic-achievements/achievements-setup
   - https://store.epicgames.com/news/epic-games-store-updates-revenue-share-keep-100-of-the-first-1m-per-product-per-year
   - https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany
@@ -106,6 +111,9 @@ sources:
 | 업적 | **다른 PC 상점에 업적이 있으면 Epic에도 비슷한 업적을 넣어야 한다**(2023-03-09 뒤 등록한 것, Epic Online Services SDK — EOS 업적에 Epic 상점 업적을 잇는다). 웹 게임·**macOS 판은 면제**(EOS 오버레이 없음). **XP 합 정확히 1,000**(하나에 5~200, 5의 배수, 동 5~45·은 50~95·금 100~200, 다 모으면 플래티넘), 잠김 아이콘은 안 쓴다(반투명 + 자물쇠), 올린 뒤 XP 수정·삭제 불가(삭제는 지원 요청), 일괄 올리기는 `achievementDefinitions.csv`·`achievementLocalizations.csv` zip [원문] |
 | 멀티 | 온라인 멀티는 PC 상점 사이 크로스플레이 필수 [원문] |
 | 한국 | **IARC 설문으로 게임위 등급을 무료로 받는다**(청소년이용불가 19+만 게임위에 직접, 6주 여유). 한국은 기본으로 꺼져 있어 등급 뒤 켠다. 한국에 내면 **모든 업데이트에 content notes**(등급이 바뀌면 Epic이 게임위로 보낸다). 확률형 아이템 표시·GaaS 과몰입 안내 같은 한국 규정 안내도 있다 [원문] |
+| 등급 필수 나라 | **호주·브라질·독일·인도네시아·러시아·사우디·대만**은 IARC 또는 그 나라 등급이 있어야 판다, **한국**은 게임위 등급(19+ 아니면 IARC로). 그 밖의 나라는 등급이 없어도 팔지만, 등급 없는 게임은 가장 높은 연령으로 다뤄져 생일 확인 창이 뜨고 자녀 보호가 켜진 계정에는 안 보일 수 있다. 등급이 없는 필수 나라는 지역 설정에서 **고를 수 없다** — 그래서 지역이 골라져 있으면 등급은 된 것이다 [원문 2026-12-10] |
+| 등급 칸 | 스토어 설정의 기관 칸(CERO·FPB·OFLC 등)이 "제공되지 않음"이어도 괜찮다 — 그 기관에서 **따로 받은 등급(전통 등급)을 PDF 인증서로 올리는 칸**이고, 받았다면 IARC를 쓰든 안 쓰든 올려야 한다. IARC 밖 기관(일본 CERO·남아공 FPB·뉴질랜드 OFLC)은 따로 신청·비용이 들고 Epic에서는 필수가 아니다. Epic 문서의 지원 목록: ACB·CERO·CSRR(대만)·DJCTQ·Epic 추천 등급(독일)·ESRB·FPB·GRAC·OFLC(뉴질랜드)·PEGI·러시아·USK [원문] |
+| 등급 바꾸기 | 인증서가 이미 퍼블리시됐으면 포털에서 인증서를 바꾸거나 설문을 다시 해도 **스테이지·라이브 샌드박스에 저절로 반영되지 않는다 — 직접 푸시**(포털 경고, 2026-12-10 화면). 설문은 등급에 걸리는 내용(폭력 표현·유료 결제·이용자 간 소통·확률형 아이템)이 바뀔 때만 다시 한다. IARC가 등급을 고치면 메일이 오고 상점 표시는 저절로 바뀐다 [원문] |
 | 가격 | USD 가격 등급 → 43개 통화 자동, 할인 끝나고 30일 안에 그보다 싸게 못 바꾼다, 출시 30일 안·바꾼 뒤 30일 안 다시 못 바꾼다, 한 지역이 무료면 전부 무료 [원문] |
 | EU 거래자(DSA 30조) | **Epic Games Store에서는 비거래자(Non-Trader)를 고를 수 없다** — 거래자로 확인을 받아야 EU에 판다. 이메일·주소·전화번호를 내고, EU 구매자에게 공개된다(주소·전화가 개인 것과 같으면 숨길 수 있고, 숨기면 도시·나라만). 사업체로 내면 상호·등록번호·주소가 든 공문서 한 장(자가 작성 문서·W-8 안 됨), 개인으로 내면 이름·주소가 든 신분증 + 전화 확인(SMS·통화). 거래자의 기준: 이익을 위해 자주 판다·사업체·개인사업자·VAT 번호·많이 판다 중 하나 [원문] |
 | 그 밖 | 만 18세 이상, 판매 페이지 + 검토 제출 뒤 출시. Epic 런처는 Windows·macOS(Linux 네이티브 클라이언트는 "곧" — 2026-08 보도) |
@@ -136,7 +144,7 @@ sources:
   - 수수료(GCRB 조견표 원문, 2013-02-07~, 부가세 포함) = 플랫폼 기초가액 × 이용형태(네트워크 대전 1.5 / 아니면 1.0) × 장르(1군 RPG 4.0 · 2군 FPS·캐주얼액션·어드벤처·시뮬 2.0 · 3군 보드·슈팅·스포츠 1.0) × 한글화(1.0 / 제출 자료 하나라도 비한글 1.5). 기초가액: PC/온라인 36만 원, 콘솔 32만, 기타(오픈마켓·다운로드게임 등) 10MB 미만 3만·10~100MB 4만·100~300MB 8만·300MB 이상 36만. **중소기업(상시 50인 미만·매출 50억 이하) 또는 개인 제작 오픈마켓 게임물은 50% 감면(환급).** 필증 재교부 3만 원.
   - 받은 뒤(법 21조⑤, GCRB): 내용을 고치면 사전 또는 24시간 안에 내용수정신고(7일 안에 유지/재분류 통보). 등급 판단에 영향이 없음이 명백한 경미한 것은 신고 면제. 상호·등급·내용정보 표시 의무(33조①, GCRB 안내: 온라인 게임은 첫 화면 3초 + 1시간마다, PC 게임은 포장 표면). 확률형 아이템 표시(33조②)는 **유상 구매** 아이템만(2조 11호).
   - 집행: 게임위의 해외 플랫폼 차단 요청은 "한국어 지원 + 국내 심의 통과 불가 내용"이 겹칠 때(주로 성인물). 전체이용가 내용이면 차단될 일은 낮지만 의무는 남는다.
-  - **IARC**(국제 연령등급 연합, 원문 globalratings.com 2026-11-04): 상점에 올릴 때 설문 하나에 답하면 지역마다의 등급(ESRB·PEGI·USK·ClassInd·ACB·대만 DGSC·사우디 GCAM·인도네시아 IGRS·**한국 게임위**)이 바로 나온다, 개발자는 무료(상점이 라이선스비를 낸다), 설문은 **참여 상점의 등록 화면 안에서만** 열린다, 인증서 번호로 다른 참여 상점에 재사용. 참여 상점: Google Play·Microsoft·PlayStation·Nintendo·Epic Games·ONE store·Meta Horizon·Pico·Amazon Luna·YouTube Playables 등 — **Steam은 없다.**
+  - **IARC**(국제 연령등급 연합, 원문 globalratings.com 2026-11-04): 상점에 올릴 때 설문 하나에 답하면 지역마다의 등급이 바로 나온다 — 참여 기관(2026-12-10 원문): ACB(호주)·ClassInd(브라질)·DGSC(대만)·ESRB·Gmedia(사우디, 옛 GCAM)·**GRAC(한국 게임위)**·IGRS(인도네시아)·PEGI·RARS(러시아)·USK. **일본 CERO·남아공 FPB·뉴질랜드는 참여하지 않는다**(그 나라 등급은 따로), 개발자는 무료(상점이 라이선스비를 낸다), 설문은 **참여 상점의 등록 화면 안에서만** 열린다, 인증서 번호로 다른 참여 상점에 재사용. 참여 상점: Google Play·Microsoft·PlayStation·Nintendo·Epic Games·ONE store·Meta Horizon·Pico·Amazon Luna·YouTube Playables 등 — **Steam은 없다.**
   - Steam의 등급(Steamworks 원문): Steam은 IARC 대신 **콘텐츠 설문 + Valve 자체 등급**을 쓴다. 독일(2024-11-15부터 등급 없는 게임은 독일 상점에서 숨김 — USK 직접 등급 또는 Valve 자체 등급)·인도네시아(IGRS 또는 Valve 자체 등급)는 설문만 성실히 내면 Valve가 등급을 매긴다. 다른 상점에서 IARC로 받은 USK 등급을 Steam에 적지 말라고 문서가 못 박는다. **한국은 Steam이 대신해 주는 것이 없다**(Valve 미지정) — GCRB에 직접.
   - **등급 없는 게임의 처분**(법 원문): 등급 없이 유통·이용 제공(32조①1호) → **5년 이하 징역 또는 5천만 원 이하 벌금 + 범죄수익 몰수·추징**(44조①2호·②). 등급 받은 것과 다른 내용(32조①2호)·표시 의무 위반(33조)·제작업 미등록 영업(25조) → 2년·2천만 원(45조). 행정: 수거·폐기·삭제(38조③1호 미등급, 3호 미등록자가 영리로 만든 것), 정보통신서비스 제공자에게 취급 거부·정지 명령(38조⑦, 위원회 심의·시정권고를 먼저). 양벌규정(47조).
   - **판례·사례**(2026-11-04 조사): 미등급 유통으로 처벌된 판결은 찾은 것이 모두 **사행성 게임**(PC방·게임장의 릴·경품 게임)이다 — 예: 인천지법 2009노306(원문 확인, PC방 30대에 미등급 릴 게임 → 징역 8월·집행유예 2년·몰수, 무허가 영업 부분은 무죄). 헌재 2009헌바38(원문 확인)은 44조①2호의 환전업 부분 합헌이라 등급 자체와는 다르다. **사행성 없는 인디 게임 개발자가 미등급만으로 기소·처벌된 판결은 찾지 못했다.**
