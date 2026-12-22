@@ -4,8 +4,9 @@ type: guide
 tags: [ci, deploy, github-actions, netlify, android, rust, gamedev]
 status: draft
 created: 2026-10-28
-updated: 2026-11-10
+updated: 2026-12-22
 verified: |
+  1차(2026-12-22, Naïl PR #56 및 머지 push): 같은 실행 SHA·flavor 아티팩트 재사용 성공, dev 재컴파일 생략·release 빌드 성공. 운영판과 개발판은 동일 SHA만으로 검사가 동등하지 않다.
   1차 출처로 확인:
     - 직접 실행(knellroot 0079, 2026-11-07): 개발판 타이틀에 `v0.3.3 dev 9abb60d`가 찍힌 것을 헤드리스 캡처로 봤고, 별칭 주소 build.txt의 SHA와 앞 7자리가 같았다.
     - 직접 실행(nail-under-the-roots 0227, 2026-10-28): release/v0.6에 쌓인 고침·그림을 main에 합쳐 v0.5.1로 냈다(release·deploy-web·build-android·pages·build-ios·smoke-web 모두 성공, Release에 APK).
@@ -22,6 +23,7 @@ sources:
   - https://answers.netlify.com/t/latest-branch-deploy-url-always-pointing-to-the-old-permalink-from-a-stale-deploy/160152
   - https://github.com/not-fl3/cargo-quad-apk
   - https://docs.github.com/en/rest/releases/releases#get-the-latest-release
+  - https://github.com/AimenJoe/nail-under-the-roots/pull/56
 ---
 
 # 운영판과 개발판을 갈라 내보내기
@@ -31,7 +33,7 @@ sources:
 
 ## 본문
 ### 갈래
-- `main` = 운영판, 패치만. `release/vX.Y` = 마일스톤 모음이자 작업 갈래(nail은 2026-11-02부터 따로 작업 브랜치를 두지 않고 release에 바로 커밋 — 혼자 하는 개발이면 합치는 단계가 없어 싸다. 여럿이면 작업 브랜치 → release).
+- `main` = 운영판, 패치만. `release/vX.Y` = 마일스톤 모음이자 작업 갈래(nail은 2026-11-02부터 따로 작업 브랜치를 두지 않고 release에 바로 커밋 — 혼자 하는 개발이면 합치는 단계가 없어 싸다. 여럿 또는 여러 개발 에이전트가 병행하면 작업 브랜치 → release PR, 통합 갈래 직접 수정 금지).
 - 패치는 main에 넣고 release로도 합친다(main → release). 거꾸로(release → main)는 마일스톤을 닫을 때 한 번.
 - 마일스톤 범위가 바뀌어 release에 쌓인 것이 고침·그림뿐이면, 닫지 않고 **release → main을 패치 버전으로** 내도 된다(nail-under-the-roots 0227: v0.6을 오래 걸리는 큰 기능 하나로 바꾸며 개발판 고침을 v0.5.1·v0.5.2로 냈다 — 두 갈래가 같아지고, 다음 큰 것은 release에서 시작). 이때도 버전 규칙(마이너 = 마일스톤)은 그대로라 버전은 패치만 올린다.
 
@@ -39,7 +41,7 @@ sources:
 - 개발 메뉴·검사 도구를 `dev` 기능 뒤에 두고, 로컬 편의를 위해 `default = ["dev"]`로 두되 **운영 빌드는 CI가 `--no-default-features`**로 짓는다. 갈래는 워크플로 한 단계에서 `GITHUB_REF`로 정해 `$GITHUB_ENV`에 `FEATURES`를 적는다.
 - clippy를 **두 갈래 다** `-D warnings`로 돌린다. 처음 돌리면 `cfg(feature)` 안에서만 쓰이던 것이 죽은 코드로 걸린다(메뉴 장면 변종, 검사용 함수).
 - **운영 빌드도 따로 띄운다**(nail 0277): 연기 시험이 개발 메뉴로 장면에 들어가면 그 시험은 개발 빌드만 본다 — 그러면 실제로 나가는 운영 빌드(`--no-default-features`)는 아무도 띄워 보지 않는다. 운영판을 따로 조립해 시나리오 없이 타이틀·PWA까지만이라도 띄운다(개발 갈래에서 먼저 돌아 main에 합치기 전에 걸린다).
-- 개발 시나리오 시험만은 같은 SHA가 개발 갈래에서 이미 통과했다면 운영 push 때 다시 돌릴 이유가 거의 없다 — 배포 앞에 둔 시험이면 그만큼 운영 반영이 늦다([연기 시험이 느려질 때](../reference/github-actions/playwright-smoke-test-ci-time.md)).
+- 같은 SHA·flavor·빌드/시험 구성에 대한 개발 시나리오가 성공한 경우에만 중복 생략을 검토한다. 운영판 부팅 등 운영판 자체의 필수 검사는 유지한다([연기 시험이 느려질 때](../reference/github-actions/playwright-smoke-test-ci-time.md)).
 
 ### 따로 열기 — 웹
 - Netlify(CLI 업로드 모델): 같은 사이트에 `netlify deploy --alias=dev`(`--prod` 없이). 주소 `dev--<사이트>.netlify.app`. 오리진이 달라 localStorage가 운영판과 갈린다.
