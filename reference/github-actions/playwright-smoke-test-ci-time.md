@@ -6,6 +6,9 @@ status: draft
 created: 2026-11-04
 updated: 2026-12-22
 verified: |
+  1차(2026-12-22, Naïl PR #59 actual run 50976726917): Playwright 설치 8분 42초 중 APT 22.2MB 다운로드 7분 55초(46.7 kB/s), npm 약 2초, Chromium·FFmpeg·헤드리스 셸 약 8초. 대부분 새 패키지는 범용 글꼴/유틸리티.
+  1차(같은 날 PR #60 actual run 50979451306): Chromium만 설치 약 8.7초, 같은 실행 옵션 WebGL 사전 검사 약 1.1초, APT fallback 미실행, 기존 산출물 재사용 부팅 스모크 성공. 비교는 서로 다른 실행이므로 8분 절약이 매번 보장된 것은 아님.
+  1차 로컬 분기 시험: 정상·실행 실패 후 의존성 설치·복구 실패·APT 실패·WebGL 오류·시간 초과·CDN 및 npm 오류, 총 8개 분기와 실제 브라우저 WebGL/부팅 스모크 통과.
   1차(2026-12-22, Knellroot PR #114): 전체 스크린숏 대신 실제 새 판·이동·일시정지·락온 상태 판정과 진단 화면을 필수 검사로, 전 갤러리는 수동 유지. 로컬 Chromium 약 16초; 해당 PR CI 통과(운영 배포 아님).
     1차(같은 날 Naïl PR #56): 같은 실행 아티팩트의 전체 SHA·flavor와 WASM 존재 검사 후 재사용. 첫 머지 push에서 검증 성공, dev 재컴파일 skipped, release 빌드·dev 배포 성공, dev 시나리오 중 취소되어 release boot 미실행. 후속 같은 갈래 push 및 cancel-in-progress 때문에 대체된 것으로 추정하되 두 브라우저 완료로 세지 않음.
     1차(같은 날 대체 release push): 최신 SHA 검증·dev 재사용 및 중복 빌드 생략, release 1회 빌드, dev 시나리오와 release boot 모두 성공, dev alias 배포도 성공. 첫 취소와 최종 성공을 구분했다.
@@ -41,6 +44,10 @@ sources:
   - https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
   - https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
   - https://github.com/AimenJoe/nail-under-the-roots/actions/runs/50974001441
+  - https://github.com/AimenJoe/nail-under-the-roots/pull/60
+  - https://github.com/AimenJoe/nail-under-the-roots/actions/runs/50976726917
+  - https://github.com/AimenJoe/nail-under-the-roots/actions/runs/50979451306
+  - https://playwright.dev/docs/browsers#install-system-dependencies
 ---
 
 # GitHub Actions에서 Playwright 연기 시험이 느려질 때
@@ -65,6 +72,12 @@ sources:
 - 개발판 시나리오/운영판 부팅이 둘 다 필요하면 이미 지은 유형 한 개를 다시 짓지 않고 없는 유형만 조립한다. PR 화면만으로 운영판을 검증했다고 하지 않는다. needs로 기다리므로 총 컴파일량이 줄어도 검사의 완료 시각은 늦어질 수 있다. 배포 게이트 요구는 독립적으로 정한다.
 - 필수 smoke와 많은 장면을 찍는 갤러리는 구분한다. 필수에는 새 판·이동·메뉴·전투 관문 상태 확인과 실패 진단 화면, 터치·저장·PWA·운영판 부팅의 핵심 조건을 유지한다. 전체 갤러리는 수동/별도 검증으로 옮긴다.
 - 같은 ref의 concurrency group에 cancel-in-progress: true이면 후속 push가 이전 실행을 취소할 수 있다. cancelled·skipped를 성공/실패와 구별한다. build와 deploy가 먼저 성공해도 두 smoke가 끝났다는 뜻이 아니다. 해당 정확한 SHA의 단계·로그·배포 확인 후 최신 ref의 대체 실행을 추적한다.
+
+### 느린 APT 미러에 매번 의존하지 않기 — 실제 실행으로 확인하고 필요할 때만 설치
+- 이미 Chromium 런타임 라이브러리가 있는 Linux 러너에 `playwright install --with-deps chromium`을 매 실행 사용하면 불필요한 APT 색인·범용 글꼴 다운로드가 생긴다. 먼저 고정 Playwright와 `playwright install chromium`을 정상 설치한다. npm/CDN 실패는 이 단계에서 실패시키고 APT로 해결하려 하지 않는다.
+- 기존 스모크와 **동일한 브라우저 시작 함수·옵션**을 호출해 실제 headless Chromium + WebGL 한 픽셀 그리기를 확인한다. 브라우저 **시작 실패**만 별도 종료 코드로 반환하고, 그때만 공식 `playwright install-deps chromium`을 한 번 실행한 뒤 같은 제한 시간의 사전 검사를 재시도한다. 그리기 실패·재실행 실패·시간 초과·설치 실패는 CI 실패로 남긴다. 성공 경로에서만 기존의 산출물·상태·화면 스모크를 **그대로** 수행한다.
+- 실제 게임 스크린샷의 글꼴이 배포물에 포함되는지 확인한다. OS 폰트 의존 화면이라면 필요한 글꼴을 명시하고 기존 화면 검사 범위를 유지한다. WebGL 사전 검사 한 번으로 전체 테스트를 대신하지 않는다.
+- 실제 한 느린 실행은 설치 522초 중 APT 다운로드 475초였다. 다른 실행의 조건부 경로에서는 패키지 설치 약 8.7초 + WebGL 검증 약 1.1초, fallback 미실행으로 부팅 스모크까지 성공했다. 이는 두 실제 실행의 사례이며 모든 러너·네트워크에서 고정 시간 단축을 보장하지 않는다.
 
 ## 왜?
 - `--with-deps`는 "이 브라우저가 어떤 Linux에서든 웹 페이지를 제대로 그리게"가 목적이라 CJK·태국어 같은 글꼴까지 넣는다. 일반 웹 앱 E2E에는 맞지만, 글자를 직접 그리는 WebGL 게임의 연기 시험에는 목적이 다르다.
