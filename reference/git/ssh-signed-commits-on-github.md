@@ -63,6 +63,13 @@ gh api "repos/OWNER/REPO/commits/$sha" --jq '.commit.verification | {verified,re
 ```
 원격의 verified: true와 reason: valid를 확인한다. 로컬 확인만으로 GitHub에 등록된 키인지는 알 수 없다. 올라간 정확한 SHA와 대상 갈래를 확인하며 기존 PR 커밋을 강제로 다시 쓰지 않는다. 로컬에서 신뢰할 공개키를 모르는 것과 서명 자체가 없는 것은 다르다.
 
+### 로컬 서명 키 없이 GitHub에서 서명하기
+1. 열린 PR의 head SHA로 별도 검증 브랜치를 만든다. 쓰기 권한이 있는 기존 `gh` 인증으로 `gh api graphql`에서 [createCommitOnBranch](https://docs.github.com/en/graphql/reference/mutations#createcommitonbranch)를 호출한다. 검증 브랜치를 지정하고 `expectedHeadOid`에 그 SHA를, `fileChanges.additions`에 경로와 수정 후 파일 전체(Base64)를 넣는다.
+2. 반환된 SHA로 [REST 커밋 조회](https://docs.github.com/en/rest/commits/commits#get-a-commit)에서 `commit.verification.verified == true`와 `reason == "valid"`를 확인한다. 부모가 기존 head 하나이고 전체 트리가 로컬에서 의도한 변경과 일치하는지 확인한 뒤 KB 검사와 검증 브랜치 CI 통과를 기다린다.
+3. PR이 여전히 열려 있고 head가 그대로일 때만 `git push origin <검증한-SHA>:refs/heads/<PR-브랜치>`로 fast-forward한다. PR head와 최신 PR CI의 SHA가 모두 검증한 SHA인지, CI가 통과했는지 확인한다.
+
+KB에서 [ae3f538](https://github.com/AimenJoe/KB/commit/ae3f538420a005e7fe8fe4d1c8b4f1a1caa31bae)의 GitHub 서명과 [검증 브랜치 CI](https://github.com/AimenJoe/KB/actions/runs/51176037104)·[PR CI](https://github.com/AimenJoe/KB/actions/runs/51176126894) 통과를 확인했다. 새 Cloud 인스턴스에서도 인증이 유지되는지는 미검증이다.
+
 ## 왜?
 커밋의 내용·작성 정보·부모가 바뀌면 SHA와 서명이 달라진다. 원격 API로 파일을 쓰는 것과 로컬에서 키로 서명한 실제 Git 객체를 push하는 것을 구분한다. Verified는 코드 품질 검사 통과나 권한 위임의 증명이 아니다.
 
