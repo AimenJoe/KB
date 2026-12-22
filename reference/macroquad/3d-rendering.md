@@ -4,8 +4,9 @@ type: reference
 tags: [macroquad, rust, gamedev, 3d, rendering, camera]
 status: verified
 created: 2026-11-03
-updated: 2026-12-07
+updated: 2026-12-22
 verified: |
+  1차(2026-12-22, Knellroot PR #115): miniquad GL/Metal의 바인딩 및 고정 지형 패스 소스로 확인. 첫 가시 청크에서 공통 투영·조명 값 1회 적용으로 수치 uniform 호출 736.1 → 244.0회/rAF, 드로콜·전송량은 거의 같음. 실제 프레임 시간·하드웨어 GPU 개선 미확인.
   1차(직접 구현·헤드리스 스크린숏 앞뒤, 2026-12-07, knellroot 0326): 칸마다 닫힌 상자로 쌓은 벽의 이음매에 한 화소 점선이 있었다 — 화면 공간 선을 끄면 밝은 점이,
   묻힌 옆면의 윗변·옆변을 0.1m 들이면 어두운 줄까지 사라졌다(렌더 타깃 깊이 16비트 · near 0.1 · 거리 12m 안팎). 실기기(24비트 깊이의 기본 프레임버퍼)에서는 보지 않았다.
   1차(직접 실행, 2026-11-19, knellroot 0259): 배치 배열을 용량째 돌려받게 바꾼 뒤 같은 장면(80마리)의 구간 최대가 줄었다(위 숫자, xvfb + llvmpipe).
@@ -57,6 +58,7 @@ sources:
   - https://github.com/not-fl3/macroquad/blob/master/src/window.rs
   - https://github.com/not-fl3/miniquad/blob/master/src/conf.rs
   - https://docs.rs/macroquad/latest/macroquad/camera/struct.Camera3D.html
+  - https://github.com/AimenJoe/knellroot/pull/115
 ---
 
 # macroquad 3D 렌더링
@@ -124,6 +126,10 @@ macroquad의 3D는 **"카메라 행렬 + 즉시 모드 삼각형"** 까지다. `
 - 값의 약속 하나로 여러 움직임을 가른다: 예) 1 = 가만히, 1 + s = 느린 바람(풀 끝 1·잎 0.3), 1 − f = 빠른 일렁임(불꽃). 0을 "가만히"로 두지 않는 까닭 — 법선 칸을 안 채운 정점(전부 0)과 구별하려고.
 - 같은 메시를 여러 패스(색·법선·그림자)로 그리면 **모든 패스의 정점 셰이더가 같은 식**이어야 한다 — 하나만 밀면 윤곽선·그림자가 몸에서 떨어진다.
 - uniform은 재질마다 따로 넣는다(시각·세기·밟는 이의 자리 등 `vec4` 하나면 족했다).
+
+### 상주 메시의 패스 공통 uniform — 청크 루프 밖으로
+고정 지형 버퍼도 매 청크마다 같은 값을 `apply_uniforms_from_bytes`로 보내면 API 호출 비용이 남는다. 같은 셰이더·파이프라인·상수인 패스라면 첫 **가시** 청크 직전에 공통 uniform을 한 번만 적용하고 각 청크에서는 기존 텍스처·정점/색인 버퍼만 바인딩한다. 빈 패스는 보내지 않는다. 해당 miniquad GL/Metal에서 값 uniform과 버퍼/텍스처 바인딩이 덮어쓰지 않음을 소스로 확인했다. 파이프라인/재질이 달라지거나 해당 값을 덮는 구현에서는 새 공통값 묶음마다 다시 보낸다.
+컬링·그리기 순서를 유지하고 수치 uniform 호출과 sampler 바인딩 호출을 구분해 센다. 호출 감소는 FPS 향상과 별개다. → [측정 가이드](../../guides/render-stack-cost-and-quality-governor.md)
 
 ## 왜?
 macroquad는 2D 즉시 모드 라이브러리에 3D 카메라를 얹은 것이다. 모든 그리기가 "정점 배열을 매 프레임 배치해 올리기"라서 상태를 가진 GPU 자원(VBO에 상주하는 메시, 본 행렬 유니폼 배열)이 없다. 그 단순함이 웹 번들 400KB와 빠른 컴파일의 대가다. 이 전제를 알고 설계하면(작은 메시, 아틀라스, CPU 변형) 3D도 무리 없이 돌고, 모르고 Unity식으로 짜면(메시마다 드로콜·머티리얼) 드로콜이 폭발한다.

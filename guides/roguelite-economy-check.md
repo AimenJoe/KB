@@ -4,8 +4,10 @@ type: guide
 tags: [gamedev, game-design, roguelite, meta-progression, economy, testing]
 status: draft
 created: 2026-11-24
-updated: 2026-12-01
+updated: 2026-12-22
 verified: |
+  1차(2026-12-22, Naïl PR #59): 실제 굴 생성기 4지역 각각 고정 시드 48개, 완료 시 전투 드롭·방 보상 평균 21.1~26.1. 가변 상자·실제 플레이 시간 미포함. 선택 사용처 가격을 이 수치만으로 조정하지 않았다.
+    1차(같은 날 Knellroot PR #118): 9지역 모형의 전투 참여율별 레벨 상한 도달 차이 확인. 미완성 지역은 투영값이므로 상점·전투 수치 조정 보류.
   1차 출처로 확인(직접 구현·실행, nail-under-the-roots 0305·0306, 2026-11-23~24, Rust):
   - 진짜 길·굴 생성기(`Route::generate`·`dungeon::generate`)를 시드 200개로 돌려 런 하나의 반딧불·씨앗 기대값과 분포(p10·중앙·p90)를 내는
     무시 시험(`economy_probe`)을 고쳐 돌렸다. 예전 시험은 상자·곁방 보상·물결/버티기 뒤 무리를 빼서 런당 201로 나왔고, 넣으니 285(248~324).
@@ -25,6 +27,8 @@ sources:
   - https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3
   - https://medium.com/1kxnetwork/sinks-faucets-lessons-on-designing-effective-virtual-game-economies-c8daf6b88d05
   - https://hades.wiki.fextralife.com/Mirror+of+the+Night
+  - https://github.com/AimenJoe/nail-under-the-roots/pull/59
+  - https://github.com/AimenJoe/knellroot/pull/118
 ---
 
 # 로그라이트 메타 재화 점검
@@ -67,6 +71,10 @@ sources:
 - **돌려 바꾸기**: 꾸밀 자리를 차례로 채우고, 다 차면 가장 오래된 자리부터 새것으로 바뀐다. 고르는 창 없이 끝이 없고, 지도는 더 붐비지 않고,
   허브가 손으로 바뀌어 보인다. 기록은 "지금껏 놓은 수(다음 자리 = 수 % 자리 수)" + 자리마다 무엇.
 - 런마다 쓰는 것(다음 런 짐)은 한도를 두고, 한도 밖 하나(텃밭에서 기른 것)는 기다림(런 둘)으로 값을 낸다.
+
+### 후반 지역은 선택 경로와 보상 간격을 본다
+지역 생성기를 여러 고정 시드로 재고, 빠진 가변 상자·퀘스트·실패·선택 전투·실제 플레이 시간을 표시한다. 평균뿐 아니라 p25/중앙값 등 분포를 낸다. 전체 vs 일부 처치, 짧은 길 vs 탐색 길의 성장 한계 도달 시점, 보상 간 실제 시간을 비교한다.
+이미 대부분 해금한 이에게는 소모처 없는 재화보다 선택적 지름길/발견·기존 동료 기능·다회차 기록처럼 플레이를 바꾸는 보상을 먼저 고려한다. 미완성 지역의 투영값은 실제 계측이 아니다. 실제 수입/지출·시간을 재기 전 선택 업그레이드 가격/반복 횟수를 확정하지 않는다. 본편을 막아 노가다를 강제하지 않는지는 별도로 확인한다.
 
 ## 왜?
 - 메타 재화의 목적은 "모은 이유"와 "다음 런을 할 까닭"이다. 런 수 표가 있어야 그 목적이 몇 시간짜리 약속인지 보인다.
