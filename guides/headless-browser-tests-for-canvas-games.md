@@ -4,8 +4,9 @@ type: guide
 tags: [testing, playwright, ci, wasm, web]
 status: draft
 created: 2026-11-18
-updated: 2026-11-27
+updated: 2026-12-23
 verified: |
+  직접 실행(2026-12-23): Rust/매크로쿼드 WASM의 Chromium·WebKit 모바일 모드에서 844×390 CSS px, DPR 2로 캔버스와 버튼마다 6회 연속 탭. 각 버튼의 pointerdown/up 6쌍과 visualViewport.scale=1, 너비·높이 불변을 확인했다. Chromium CDP로 두 손가락 이동·공격과 취소까지 확인했다. 실제 iOS Safari나 물리 패드는 미검증.
   1차(Playwright 공식 문서, 2026-11-18 읽음): `page.waitForTimeout`에 "Never wait for timeout in production. Tests that wait for time are inherently flaky." 경고.
   1차(직접 겪고 고침, Knellroot CI — GitHub Actions 러너 + Playwright Chromium):
   - 고정 4초 대기가 느린 러너에서 로딩 덮개가 걷히기 전에 끝나 v0.6.4 운영 배포가 깨졌다 → 덮개 요소가 사라질 때까지 기다림(커밋 4f29e51, 2026-11-15).
@@ -124,3 +125,10 @@ Rust 쪽(캐시가 맞으면 fmt·clippy·test·wasm 합쳐 2분)을 sccache·ne
 ## 관련 노트
 - [macroquad WASM 빌드](../reference/macroquad/wasm-build.md) — 키 누른 뒤 rAF 둘
 - [개발용 시나리오 진입점](../concepts/dev-scenarios-and-scripted-cutscenes.md) — 고친 뒤 확인 세 겹
+
+## 모바일 연속 탭과 동시 입력을 따로 시험하기
+
+- 확대가 없다는 결과만으로는 입력 처리 성공을 알 수 없다. 캔버스·이동·점프·공격·메뉴를 따로 탭하고, 버튼별 포인터 시작·끝 수와 게임 안의 결과(좌표 변화, 적 체력 감소, 메뉴 전환)를 함께 검사한다. 연속 6탭이 곧 공격 6회를 뜻하지는 않는다. 공격 회복 시간과 고정 틱을 고려한다.
+- 입력 직전과 직후의 visualViewport 크기·배율에 더해 resize 이벤트 시점의 값도 기록한다. 회전은 별도 시나리오로 분리한다. 각 버튼이 화면 안에 있어도 다른 레이어에 가릴 수 있으므로 중앙의 elementFromPoint도 확인한다.
+- Chromium CDP의 Input.dispatchTouchEvent로 첫 손가락을 유지하며 둘째를 추가한다. 방향 반전·영역 이탈·touchCancel·blur 뒤에는 이동 속도와 눌림 표시가 풀리는지 기다린다. 한 손가락 탭 시험과 여러 손가락 시험의 결과를 구분한다.
+- 모바일 에뮬레이션 통과 뒤에도 기기 Safari의 이중 탭, 홈 제스처, 주소창 변화와 실제 입력 지연은 실기에서 확인한다.
