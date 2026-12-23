@@ -6,6 +6,7 @@ status: draft
 created: 2026-11-18
 updated: 2026-12-23
 verified: |
+  1차(2026-12-23): macroquad 0.4.16, [웹과 모바일 공용 캔버스 전환](https://github.com/AimenJoe/fall-city/commit/5ccf3d883fb0c25ac65e89c537967e70bc736e6e). 오프스크린 타깃에서 화면 직접 그리기로 바꾸자 터치가 메뉴를 열어도 글과 장면이 상하로 뒤집혔다. Chromium 844×390에서 설정·탐험 시작·일시정지 전환 스크린숏과 내부 상태를 대조해 확인하고 바로잡았다.
   직접 실행(2026-12-23): Rust/매크로쿼드 WASM의 Chromium·WebKit 모바일 모드에서 844×390 CSS px, DPR 2로 캔버스와 버튼마다 6회 연속 탭. 각 버튼의 pointerdown/up 6쌍과 visualViewport.scale=1, 너비·높이 불변을 확인했다. Chromium CDP로 두 손가락 이동·공격과 취소까지 확인했다. 실제 iOS Safari나 물리 패드는 미검증.
   1차(Playwright 공식 문서, 2026-11-18 읽음): `page.waitForTimeout`에 "Never wait for timeout in production. Tests that wait for time are inherently flaky." 경고.
   1차(직접 겪고 고침, Knellroot CI — GitHub Actions 러너 + Playwright Chromium):
@@ -132,3 +133,10 @@ Rust 쪽(캐시가 맞으면 fmt·clippy·test·wasm 합쳐 2분)을 sccache·ne
 - 입력 직전과 직후의 visualViewport 크기·배율에 더해 resize 이벤트 시점의 값도 기록한다. 회전은 별도 시나리오로 분리한다. 각 버튼이 화면 안에 있어도 다른 레이어에 가릴 수 있으므로 중앙의 elementFromPoint도 확인한다.
 - Chromium CDP의 Input.dispatchTouchEvent로 첫 손가락을 유지하며 둘째를 추가한다. 방향 반전·영역 이탈·touchCancel·blur 뒤에는 이동 속도와 눌림 표시가 풀리는지 기다린다. 한 손가락 탭 시험과 여러 손가락 시험의 결과를 구분한다.
 - 모바일 에뮬레이션 통과 뒤에도 기기 Safari의 이중 탭, 홈 제스처, 주소창 변화와 실제 입력 지연은 실기에서 확인한다.
+
+### 입력과 그림의 좌표계를 독립적으로 확인한다
+
+캔버스 한 장에 버튼까지 그리면 DOM 히트 테스트만으로는 부족하다. 서로 다른 높이의 항목을 탭한 뒤 실제 선택 상태와 스크린숏의 글자 방향·버튼 위치를 함께 확인한다. 상하가 뒤집힌 렌더링도 예상 좌표를 직접 누르는 상태 검사만은 통과할 수 있다.
+
+- macroquad 0.4.16의 Camera2D 행렬은 render_target 유무에 따라 Y 부호가 달라진다. 렌더 텍스처를 flip_y로 화면에 옮기던 경로를 없앨 때 월드와 UI 카메라 모두의 투영을 확인한다. 버전이나 기존 반전 여부를 확인하지 않고 무조건 부호를 바꾸지 않는다.
+- 웹 포인터는 캔버스 CSS 경계에서 정규화하고, 게임의 논리 화면과 투영 좌표로 한 번씩만 변환한다. DPR 1과 2, 회전, 화면 양 끝에서의 이동과 메뉴 터치도 각각 본다. 에뮬레이션으로 실제 엄지에 가려지는 면적까지 판단할 수는 없다.
