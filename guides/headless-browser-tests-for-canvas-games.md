@@ -6,6 +6,7 @@ status: draft
 created: 2026-11-18
 updated: 2026-12-23
 verified: |
+  직접 실행(2026-12-23): [가상 스틱과 회전 회귀 시험](https://github.com/AimenJoe/fall-city/commit/435db6768396b46cfde816601cc0a46754c8fef1). Chromium에서 CSS 높이를 390에서 301로 바꿔도 그리기 버퍼가 390에 머물렀다. ResizeObserver로 엔진 크기를 동기화한 뒤 Chromium과 WebKit에서 일치했다.
   1차(2026-12-23): macroquad 0.4.16, [웹과 모바일 공용 캔버스 전환](https://github.com/AimenJoe/fall-city/commit/5ccf3d883fb0c25ac65e89c537967e70bc736e6e). 오프스크린 타깃에서 화면 직접 그리기로 바꾸자 터치가 메뉴를 열어도 글과 장면이 상하로 뒤집혔다. Chromium 844×390에서 설정·탐험 시작·일시정지 전환 스크린숏과 내부 상태를 대조해 확인하고 바로잡았다.
   직접 실행(2026-12-23): Rust/매크로쿼드 WASM의 Chromium·WebKit 모바일 모드에서 844×390 CSS px, DPR 2로 캔버스와 버튼마다 6회 연속 탭. 각 버튼의 pointerdown/up 6쌍과 visualViewport.scale=1, 너비·높이 불변을 확인했다. Chromium CDP로 두 손가락 이동·공격과 취소까지 확인했다. 실제 iOS Safari나 물리 패드는 미검증.
   1차(Playwright 공식 문서, 2026-11-18 읽음): `page.waitForTimeout`에 "Never wait for timeout in production. Tests that wait for time are inherently flaky." 경고.
@@ -140,3 +141,9 @@ Rust 쪽(캐시가 맞으면 fmt·clippy·test·wasm 합쳐 2분)을 sccache·ne
 
 - macroquad 0.4.16의 Camera2D 행렬은 render_target 유무에 따라 Y 부호가 달라진다. 렌더 텍스처를 flip_y로 화면에 옮기던 경로를 없앨 때 월드와 UI 카메라 모두의 투영을 확인한다. 버전이나 기존 반전 여부를 확인하지 않고 무조건 부호를 바꾸지 않는다.
 - 웹 포인터는 캔버스 CSS 경계에서 정규화하고, 게임의 논리 화면과 투영 좌표로 한 번씩만 변환한다. DPR 1과 2, 회전, 화면 양 끝에서의 이동과 메뉴 터치도 각각 본다. 에뮬레이션으로 실제 엄지에 가려지는 면적까지 판단할 수는 없다.
+
+### 회전과 공중 조작의 회귀 검사
+
+- 창 크기가 먼저 변하고 CSS 레이아웃이 뒤늦게 확정될 수 있다. 창 크기는 유지하고 캔버스 높이만 바꿔 본다. 그리기 버퍼의 가로·세로 비율을 CSS 경계와 비교한다. 엔진이 쓰는 픽셀 배율과 반올림을 고려한다.
+- 방향을 누른 채 세로로 돌린 뒤 가로로 돌아온다. 회전 중 일시정지를 의도했다면 틱이 멈췄는지, 복귀 후 새 입력 없이 이동이 계속되지 않는지, 실제 버튼 중앙을 다시 눌렀을 때 동작하는지 검사한다.
+- 대각선 한 손 조작과 스틱·점프 버튼 두 손 조작을 따로 시험한다. 반대 방향 입력 뒤 착지 전에 수평 속도 부호가 바뀌어야 한다. 물리 시험에서는 부호가 바뀌는 틱과 목표 속도 도달 틱을 따로 측정한다. 브라우저 자동화 시간은 실제 기기의 입력 지연으로 해석하지 않는다.
