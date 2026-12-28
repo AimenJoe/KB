@@ -4,8 +4,9 @@ type: concept
 tags: [animation, game-feel, cute, procedural, gamedev, 3d]
 status: draft
 created: 2026-11-04
-updated: 2026-11-14
+updated: 2026-12-28
 verified: |
+  직접 확인(2026-12-28): Fall City의 [동작 제작 원본](https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/rig/bake.py)과 Blender 4.3에서 관절별 변환, 발 접지, 장갑과 자루의 각도를 비교했다. [변경 전후](https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/cels/elbow.gif)를 같은 시점에서 재생했다. 아래 수치는 이 모델의 회귀 검사 예이며 보편적인 관절 가동 범위나 체감 조사 결과가 아니다.
   1차(2026-11-14, Knellroot 0175 직접 구현·단위 시험): 걷기 동작의 시각을 `월드 시간 × 빠르기`로 셈하면 가속하는 첫 몇 프레임에 빠르기가 바뀔 때마다 시각이 `월드 시간 × 바뀐 몫`만큼 튄다(월드 시간 100초면 한 프레임에 1초 넘게 — 시험으로 확인). 시각을 쌓고(이전 + dt × 빠르기) 조용한 동작으로 들어갈 때만 0.14초 섞자 튐이 없어졌다. 실기의 느낌은 사람 판정 전(사장 판정 "가만히 있다 첫 몇 프레임 덜그덕, 길게 움직이면 괜찮다"가 계기).
   1차(2026-11-13, Knellroot 0173 직접 구현·게임 화면 틱 캡처): 다리 19cm인 적의 걷기를 다리 흔들기에서 온몸(뿌리 굴림 10~12°·솟기 6~10cm·찌그러짐·팔)으로 바꾸자 게임 거리에서 걸음으로 읽혔다(앞뒤 캡처 비교). 사람 판정은 전.
   1차 출처로 확인(2026-11-04):
@@ -21,6 +22,10 @@ verified: |
   2차 출처만 있음: Normoyle & Jörg, MIG 2014 "Trade-offs between responsiveness and naturalness for player characters"(초록 조각만 — 가장 덜 반응하는 조작이 성과·조작감을 해쳤고, 플레이어는 가장 자연스러운 조작의 동작 품질을 더 높게 보지 않았지만 구경꾼은 더 자연스럽다고 봄). 2차 동작 스프링의 감쇠비 0.5~0.8 권장, "절차 층은 키프레임 위에, 바꾸지 말고"(튜토리얼·실무 글). Rosen GDC 2014 "An Indie Approach to Procedural Animation"(키 포즈 몇 개 + 절차 — 강연 자체는 못 봄). Guilty Gear Xrd의 제한 애니메이션(GDC 2015, 요약 영상만).
   확인 못 함: "귀여운 움직임"만 따로 잰 지각 연구(찾지 못함 — 귀여움 연구는 대부분 정지 그림).
 sources:
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/rig/bake.py
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/rig/scarf.py
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/rig/pack.py
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/cels/wrist.jpg
   - https://education.siggraph.org/static/HyperGraph/animation/character_animation/principles/prin_trad_anim.htm
   - https://education.siggraph.org/static/HyperGraph/animation/character_animation/principles/timing.htm
   - https://education.siggraph.org/static/HyperGraph/animation/character_animation/principles/squash_and_stretch.htm
@@ -78,6 +83,16 @@ sources:
 - **움직이면 그 자리에서 끊는다** — 몸짓은 조작을 한 프레임도 잡지 않는다(그리는 쪽만의 일로 두면 저절로 그렇다: 로직은 몸짓을 모른다).
 - **조용할 때만**: 락온 중이거나 깨어 있는 적이 가까우면 숨 고리만. 싸움 한가운데서 한눈파는 주인공은 귀엽지 않고 어색하다.
 - 몸짓은 **캐릭터가 가진 것**을 쓴다(가슴의 종을 만진다·젖은 털을 턴다) — 아무 캐릭터나 하는 기지개보다 그 캐릭터가 된다.
+
+### 연속 동작이 팔만 움직이는 것처럼 보일 때
+
+- **발과 허리부터 본다.** 발이 매번 같은 모양이면 골반이 돌아도 체중을 옮기는 순간을 알아보기 어렵다. 디딘 발의 기준점을 고정하고 뒤꿈치는 발끝을 축으로 돌린다. 다음 발이 떠 있는 동안 보폭을 바꾼다. 도약은 의도한 공중 구간만 접지 검사에서 빼고 첫 착지와 후속 자세를 확인한다. 스프라이트 안의 발 위치와 게임 충돌 상자는 따로 검증한다.
+- **먼저 도는 관절과 마지막에 따라오는 부분을 구별한다.** 허리, 어깨, 팔꿈치, 손목, 소품 끝의 위치를 같은 시각에 기록한다. 한 동작의 최대 각도를 전부 키우면 속도 차이가 사라진다. 다음 동작을 가장 빨리 예약한 경우에는 회수 끝을 건너뛴다. 실제로 이어지는 두 자세를 붙여 본다.
+- **한 관절을 고친 뒤 연결된 부분을 다시 푼다.** 올려 베기 시안에서 팔꿈치만 앞세우자 손잡이 뒤쪽이 팔뚝과 겹쳤다. 팔뚝과 자루의 축이 준비·첫 적중에서 약 16~19도로 좁혀져 있었다. 가슴과 어깨를 돌리고 장갑과 소품을 함께 회전한 뒤 같은 세 자세에서 약 46~65도가 됐다. 축 각도만으로는 손바닥이 뒤집혀도 검출할 수 없다. 엄지 방향을 나타내는 손의 로컬 축도 월드 좌표로 옮겨 부호를 검사한다. 양손을 붙인 뒤에는 같은 자루 위 두 지점을 먼저 정하고 팔꿈치를 각각 다시 구한다.
+- **옷자락은 고정점부터 끝까지 위상을 늦춘다.** 마디를 늘이면 천이 고무처럼 보인다. 마디 길이를 고정하고 끝으로 갈수록 굴곡을 키운다. 두 갈래라면 서로 다른 시간차를 둔다. 한 사례에서 대기 72틱에 8장만 쓰던 것을 32장으로 나눠 1.2초 주기를 유지했다. 정지 그림 하나를 계속 재생하는 상태에서는 별도의 시간축이 없으면 천도 정지한다.
+- **작은 화면에서는 외곽을 분리한다.** 밝은 바탕에서 사라지는 부분은 알파 마스크를 확장해 남색을 원화 뒤에 합성했다. 본래의 불투명한 면은 유지된다. 외곽선을 넣기 전에 떨어진 픽셀 조각부터 검사한다. 선을 두른 뒤에는 칸의 여백을 다시 검사한다. 배경 명도 두 가지와 좌우 반전, 실제 표시 크기에서 각각 확인한다.
+
+[모바일 브라우저에서 같은 순간을 견주는 법](../guides/headless-browser-tests-for-canvas-games.md)
 
 ## 왜?
 - 사람은 움직임에서 질량·힘을 읽는다: 같은 포즈라도 사이 시간과 늦게 따라오는 부위가 "무엇이 얼마나 무거운가"를 말한다. 그래서 실감은 포즈보다 타이밍·겹침에서 나온다.
