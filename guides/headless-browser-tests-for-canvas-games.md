@@ -4,8 +4,9 @@ type: guide
 tags: [testing, playwright, ci, wasm, web]
 status: draft
 created: 2026-11-18
-updated: 2026-12-26
+updated: 2026-12-28
 verified: |
+  직접 확인(2026-12-28): Fall City 개발용 WASM을 Chromium과 WebKit의 844×390 터치 환경에서 실행했다. 키보드로 적에게 접근하고 세 번 탭했다. 게임 틱이 연속 반복된 횟수는 양쪽 모두 5·6·10이었다. 비교실은 568×320에서도 밝고 어두운 배경과 반전 상태를 확인했다. 실제 기기의 프레임률과 손맛은 측정하지 않았다.
   직접 실행(2026-12-26): Fall City v0.1.6의 [브리지 단위 시험](https://github.com/AimenJoe/fall-city/blob/67b56b2632a15607cf0b204b47c9425fcf35804f/tests/touch.cjs)과 Math.fround로 ID 충돌 및 매핑 후 분리를 확인했다. [브라우저 회귀 시험](https://github.com/AimenJoe/fall-city/blob/67b56b2632a15607cf0b204b47c9425fcf35804f/tests/release.py#L68-L122)은 2026-12-25 실행 결과를 참조했다.
   직접 실행(2026-12-25): [시선과 점프 분리](https://github.com/AimenJoe/fall-city/commit/9fb9f92ca8c65259825ff086cd4d1739847fd42c). Chromium에서 대각선 이동 시 시선 방향과 접지를 함께 확인했다. 인라인 실행을 제한한 개발판에서는 Playwright의 wait_for_function이 EvalError를 냈고, 같은 조건을 evaluate로 제한 시간 안에 반복 확인해 통과했다.
   직접 실행(2026-12-23): [가상 스틱과 회전 회귀 시험](https://github.com/AimenJoe/fall-city/commit/435db6768396b46cfde816601cc0a46754c8fef1). Chromium에서 CSS 높이를 390에서 301로 바꿔도 그리기 버퍼가 390에 머물렀다. ResizeObserver로 엔진 크기를 동기화한 뒤 Chromium과 WebKit에서 일치했다.
@@ -44,6 +45,9 @@ verified: |
     (여섯 번 × 몇 묶음을 잰 것이라 비율은 어림이다.)
   확인 못 함: 다른 엔진(Bevy·Godot 웹)의 같은 함정. GPU가 있는 러너(유료)에서의 차이. 고친 파이프라인의 실제 CI 시간(첫 실행 뒤 적는다).
 sources:
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/web/sprites/viewer.js
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/src/hook/draw/cel.rs
+  - https://github.com/AimenJoe/fall-city/blob/253afe4ab6a0e12f64649a19100074938a6b6d88/tools/hero_motion/rig/pack.py
   - https://playwright.dev/docs/api/class-page#page-wait-for-timeout
   - https://docs.github.com/en/actions/reference/runners/github-hosted-runners
   - https://docs.github.com/en/actions/reference/limits
@@ -125,6 +129,13 @@ Rust 쪽(캐시가 맞으면 fmt·clippy·test·wasm 합쳐 2분)을 sccache·ne
 - 게임이 쓰는 저장소에 시험이 같은 탭에서 쓰면 게임이 덮는다.
 - 로컬에서 시험을 겹쳐 돌리며 "CI보다 느리네"를 재면 틀린다 — 부하가 다른 측정은 서로 견주지 않는다(앞·뒤를 같은 부하에서).
 - 싸게 그리는 깃발을 건 스크립트의 스크린숏은 판정용이 아니다(도트가 굵다). 제 화질로 볼 길(환경 변수)을 남긴다.
+
+## 연속 공격이 입력 문제인지 그림 문제인지 분리하기
+
+1. 같은 위치에서 공격을 한 번씩 누른다. 첫 적중, 정지 중에 다음 입력을 받은 순간, 정지가 풀린 첫 갱신, 다음 동작 시작을 표시한다. 각 브라우저에서 시작 틱이 달라도 이 사건의 순서와 정지 길이는 비교할 수 있다.
+2. 60Hz 시계를 한 칸씩 진행하며 게임 틱과 그림 번호를 따로 수집한다. 정지 길이는 같은 틱을 처음 본 뒤 추가로 관찰한 횟수다. 여러 틱에 같은 그림을 쓰거나 부분 픽셀 표본이 같을 수 있으므로 서로 다른 화면 수를 동작 수로 세지 않는다.
+3. 비교실과 게임이 같은 그림과 프레임 표를 쓰는지 확인한다. 시트에 칸을 추가했다면 전체 크기와 각 동작의 인덱스 범위를 각각 검사한다. 총 높이를 구형 값에 고정한 시험은 행을 추가할 때 깨지고, 높이만 바꾸면 인접 동작을 잘못 읽는 문제를 놓친다.
+4. 비교실에서 검광 없이 [몸의 연결과 실루엣](../concepts/believable-cute-character-motion.md)을 확인한 뒤 실제 게임에서 같은 입력으로 다시 본다. 정상 속도 GIF는 전체 재생 시간을 확인하고, 한 틱 차이는 원본 정지 그림을 나란히 놓고 판단한다.
 
 ## 관련 노트
 - [macroquad WASM 빌드](../reference/macroquad/wasm-build.md) — 키 누른 뒤 rAF 둘
