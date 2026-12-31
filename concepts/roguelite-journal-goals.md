@@ -4,8 +4,9 @@ type: concept
 tags: [gamedev, game-design, roguelite, meta-progression, ui]
 status: draft
 created: 2026-10-25
-updated: 2026-11-14
+updated: 2026-12-22
 verified: |
+  1차(2026-12-22, Naïl PR #59): 최신 지역 목표 구현을 보존하고 Chromium에서 실제 목표 수령 및 보상 저장 확인. 두 번째 수령 입력 뒤 저장이 바이트 단위 동일. 보상 체감·전 지역 소요 시간 미확인.
   1차 출처로 확인(직접 구현·단위 테스트·헤드리스 화면, nail-under-the-roots 0048, 2026-10-25):
   진행을 기록(문자열 키의 수·깃발)에서 다시 계산하는 구조, 앞 목표를 이뤄야 다음이 보이는 규칙, 한 번만 받기,
   월드 통계를 차이만큼 기록에 더하는 방식(월드를 새로 만들 때 기준을 0으로), 다섯 언어 목록 넘침 확인.
@@ -23,6 +24,7 @@ sources:
   - https://primagames.com/gaming/hades-guide-mirror-of-night-upgrades-fated-list-of-prophecies
   - https://hades.fandom.com/wiki/Fated_List_of_Minor_Prophecies/Hades_II
   - https://vandal.elespanol.com/en/hades-2/all-minor-prophecies-in-hades-2-how-to-unlock-and-complete-them.html
+  - https://github.com/AimenJoe/nail-under-the-roots/pull/59
 ---
 
 # 로그라이트 저널(목표 목록)
@@ -56,6 +58,9 @@ sources:
 - 목표 이름도 "이름표"다 — 세계의 미스터리(무엇이 왜 반응하나)를 이름으로 드러내지 않는다. NPC를 보상의 수단으로 쓰지 않는 세계라면 NPC 목표를 넣지 않는다.
 - 보상은 작게, 새 화폐 없이(가진 재화 조금 · 성장 점수는 지역마다 하나까지) — 시험으로 상한을 걸어 둔다.
 - 받기는 사는 일이 아니라 어디서나(멈춤에서도) — 다른 탭의 "할 일" 점은 쉬는 곳에서만이어도 이것은 늘.
+
+### 보상 회귀는 받기 전·후·두 번째 입력·이어하기로
+후반 목표가 부족하면 원래의 숨은 길·발견·지름길 같은 행동을 한 번만 받는 목표로 연결한다. 실제 방문했고 관련 활동이 열린 뒤에만 표시하며 미발견 퍼즐 답/숨은 길 위치를 먼저 알려 주지 않는다. 이미 받은 ID를 재사용하지 않고 이전 기록의 달성 가능성을 검증한다. 실제 메뉴에서 1회 수령 → 재화/기록 증가 → 슬롯 저장 → 두 번째 입력에서 같은 금액과 기록 → 이어하기를 시험한다. 재화나 반복 숙제를 더 만들기 전에 기존 탐험 보람을 높인다.
 
 ## 왜?
 - 로그라이트의 반복은 실패가 많다. 장기 목표가 평소 행동에 묶여 있으면 실패한 런도 진행이 된다(KB `roguelite-replay-axes.md`의 "궁금함·다양성" 축을 받쳐 준다).

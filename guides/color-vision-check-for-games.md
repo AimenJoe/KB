@@ -4,8 +4,10 @@ type: guide
 tags: [gamedev, accessibility, art, game-feel]
 status: draft
 created: 2026-10-27
-updated: 2026-11-03
+updated: 2026-12-22
 verified: |
+  1차(2026-12-22, Naïl PR #59): 네 제어점과 대상 물길에 동일 막대 1·2·3개/마름모, 채움/배수에는 별도 위/아래 화살표, 도움말도 공통 모양. 짝 회귀 시험, 실제 Chromium에서 배수 후 채우기 확인. 색각·저시력 당사자나 흑백 실기 판정은 미확인.
+    1차 문서: W3C WCAG 2.2 SC 1.4.1 색만으로 정보·상태를 구분하지 않음.
   1차 출처로 확인:
     - Machado·Oliveira·Fernandes(2009) 정도 1.0 행렬 숫자. colour-science 0.4.7 휠의 `colour/blindness/datasets/machado2010.py`를 직접 열어 옮겼다. 코드는 실행하지 않았다.
     - 직접 계산(nail-under-the-roots 0192, 2026-10-28): 반투명 겹침의 밝기 대비 숫자. 바닥 색은 스크린숏에서 눈으로 고른 근사값이다.
@@ -22,6 +24,8 @@ sources:
   - https://www.rdocumentation.org/packages/colorspace/versions/2.1-2/topics/simulate_cvd
   - https://w3c.github.io/wcag/understanding/use-of-color
   - https://www.abratabia.com/game-accessibility/accessibility-guidelines.php
+  - https://github.com/AimenJoe/nail-under-the-roots/pull/59
+  - https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
 ---
 
 # 게임 화면 색약 점검
@@ -58,6 +62,10 @@ sources:
 | "안 됨" 붉은 테두리(HUD) | 빨강 | 고른 칸의 **금빛 테두리와 같은 색**이 됨 | 흰색·빨강 번갈아 깜빡이기 + **✕ 모양** |
 | 적 공격 예고 테두리(붉은 띠·점선) | 옅은 빨강 | 어두운 바닥에 묻힘 | 처음엔 테두리를 밝은 산호색으로 했다. 뒤에 테두리 = 채움 같은 색(nail 0186)으로 바꾸고, **잉크 색을 바닥 밝기로 고른다**(0197: 밝은 바닥은 짙은 빨강 0.55·0.10·0.12, 어두운 바닥은 원래 빨강 — 밝은 분홍은 풀밭과의 색차 ΔE가 반으로 줄어 오히려 흐렸다) |
 | 떨어질 돌 자리(붉은 고리 + 커지는 그림자) | 보임 | 고리가 옅지만 **그림자가 커지는 것**이 남음 | 그대로 |
+
+### 퍼즐 제어점과 대상·상태는 서로 다른 신호로
+- **식별자**는 제어점·영향받는 물길에 같은 모양으로(한·두·세 막대와 마름모 등), **동작/상태**는 별도 화살표·물 높이·움직임으로(차오름 ↑, 빠짐 ↓). 네 번째에서 세 종류 모양을 순환 재사용하지 않는다. 색은 보조 신호로 남긴다.
+- 도움말과 월드 표식에 같은 그림 함수를 쓴다. 실제 내부 해상도, 흑백/색각 시뮬레이션에서도 구별되는지, 상태 전환 중 식별자가 유지되는지 본다. 두 동작을 실제 게임에서 수행하고 네 식별자가 서로 다르며 조작점과 대상의 ID가 일치하는지 시험한다. 사용자 판정 전에는 접근성 준수를 선언하지 않는다.
 
 ## 왜?
 - 빨강·초록은 1·2형에서 같은 노랑·올리브 쪽으로 모인다. 그래서 빨강을 아무리 진하게 해도 초록 위에서는 구별이 안 된다. 다섯 보기에서 남는 것은 **밝기**뿐이다.
