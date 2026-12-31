@@ -4,7 +4,7 @@ type: concept
 tags: [gamedev, game-feel, input, rust]
 status: draft
 created: 2026-10-24
-updated: 2026-12-22
+updated: 2026-12-31
 verified: |
   직접 실행(2026-12-22, 횡스크롤 액션 PoC, Rust 1.100.0/macroquad 0.4.16): 순수 단위 시험에서 렌더 프레임 사이 눌림 보존, 히트스톱 3틱 동안 눌린 다음 공격의 1회 실행, 한 공격 ID의 여러 유효 틱이 같은 적에게 피해 1회만 줌, 300px 이동 중 2px 벽 및 90px 낙하 중 4px 바닥에 멈춤을 확인했다. 고정 틱만으로 터널링이 사라지지 않는다. 조작 손맛·실기 성능은 판정 전.
   직접 실행(2026-12-08, Knellroot 0337 · 헤드리스 Chromium): "쿼터뷰에서만 끊긴다"는 신고 — 걷는 동안 프레임마다의 우리 코드는 쿼터뷰가
@@ -77,6 +77,11 @@ render(&world, alpha);                   // pos = prev.lerp(cur, alpha)
 - **쥔 상태를 지난 래치와 OR할 때는 "틱이 아직 안 가져갔을 때만"**(Knellroot 0217, 시험 `a_drag_survives_two_ticks_in_a_frame_and_ends_after_release`):
   끄는 중 같은 상태는 한 프레임의 둘째 틱에도 넘겨야 하지만(안 그러면 띠가 깜빡인다), 틱이 이미 가져간 지난 값까지 OR하면 손을 뗀 뒤에도 한 프레임 남는다 —
   `taken` 깃발(틱이 take() 했나)로 가른다.
+
+### 플레이어만 되감는 장면에서의 상호작용
+한 캐릭터의 행동을 다시 보여 줄 때는 원시 버튼 입력과 실제 성립한 행동을 구분한다. 근접 대상, 입력 잠금, 자세 조건을 통과해 손잡이가 작동한 틱에만 자세 기록에 표시한다. 하나의 손잡이만 처리하면 불리언으로 충분하다. 여러 대상이 같은 동작을 받는다면 대상을 식별할 수 있어야 한다.
+
+재생 때는 그 표시로 짧은 작동 시간을 열고, 다른 발판을 밟았는지는 현재 인물의 실제 위치에서 판단한다. 이미 끝낸 일은 세계에 남긴다. [고정 틱 시험](https://github.com/AimenJoe/fall-city/blob/7541ea5368dc0bd9aec8a0474bc43f55af92be95/src/station/east.rs)에서 옆을 지나간 기록과 잘못된 대상의 터치는 작동하지 않았다. 같은 위치에서 실제로 조작하면 잔상이 손잡이를 당겼고, 발판을 놓치면 작동 시간이 끝나도 완료되지 않았다. [재접속 시험](https://github.com/AimenJoe/fall-city/blob/7541ea5368dc0bd9aec8a0474bc43f55af92be95/src/save.rs)은 완료 단계만 남기고 순간 작동 시간을 비우는지 확인한다.
 
 ### 히트스톱
 - 명중 순간 `hitstop = max(hitstop, n초)`. 틱 머리에서 `hitstop > 0`이면 `hitstop -= DT`만 하고 **로직을 건너뛴다**.
