@@ -4,8 +4,9 @@ type: guide
 tags: [testing, playwright, ci, wasm, web]
 status: draft
 created: 2026-11-18
-updated: 2026-12-28
+updated: 2027-01-02
 verified: |
+  2027-01-02 검토. [첫 착지 입력](https://github.com/AimenJoe/fall-city/pull/189)과 [원화에서 추출한 보행 면](https://github.com/AimenJoe/fall-city/pull/190)의 568×320 및 844×390 실행 검수. 물리 기기 지연과 초견 인지율은 미측정.
   직접 확인(2026-12-28): Fall City 개발용 WASM을 Chromium과 WebKit의 844×390 터치 환경에서 실행했다. 키보드로 적에게 접근하고 세 번 탭했다. 게임 틱이 연속 반복된 횟수는 양쪽 모두 5·6·10이었다. 비교실은 568×320에서도 밝고 어두운 배경과 반전 상태를 확인했다. 실제 기기의 프레임률과 손맛은 측정하지 않았다.
   직접 실행(2026-12-26): Fall City v0.1.6의 [브리지 단위 시험](https://github.com/AimenJoe/fall-city/blob/67b56b2632a15607cf0b204b47c9425fcf35804f/tests/touch.cjs)과 Math.fround로 ID 충돌 및 매핑 후 분리를 확인했다. [브라우저 회귀 시험](https://github.com/AimenJoe/fall-city/blob/67b56b2632a15607cf0b204b47c9425fcf35804f/tests/release.py#L68-L122)은 2026-12-25 실행 결과를 참조했다.
   직접 실행(2026-12-25): [시선과 점프 분리](https://github.com/AimenJoe/fall-city/commit/9fb9f92ca8c65259825ff086cd4d1739847fd42c). Chromium에서 대각선 이동 시 시선 방향과 접지를 함께 확인했다. 인라인 실행을 제한한 개발판에서는 Playwright의 wait_for_function이 EvalError를 냈고, 같은 조건을 evaluate로 제한 시간 안에 반복 확인해 통과했다.
@@ -136,6 +137,12 @@ Rust 쪽(캐시가 맞으면 fmt·clippy·test·wasm 합쳐 2분)을 sccache·ne
 2. 60Hz 시계를 한 칸씩 진행하며 게임 틱과 그림 번호를 따로 수집한다. 정지 길이는 같은 틱을 처음 본 뒤 추가로 관찰한 횟수다. 여러 틱에 같은 그림을 쓰거나 부분 픽셀 표본이 같을 수 있으므로 서로 다른 화면 수를 동작 수로 세지 않는다.
 3. 비교실과 게임이 같은 그림과 프레임 표를 쓰는지 확인한다. 시트에 칸을 추가했다면 전체 크기와 각 동작의 인덱스 범위를 각각 검사한다. 총 높이를 구형 값에 고정한 시험은 행을 추가할 때 깨지고, 높이만 바꾸면 인접 동작을 잘못 읽는 문제를 놓친다.
 4. 비교실에서 검광 없이 [몸의 연결과 실루엣](../concepts/believable-cute-character-motion.md)을 확인한 뒤 실제 게임에서 같은 입력으로 다시 본다. 정상 속도 GIF는 전체 재생 시간을 확인하고, 한 틱 차이는 원본 정지 그림을 나란히 놓고 판단한다.
+
+### 짧은 검사에 남길 경계 입력과 그림
+
+[중복 실행을 줄일 때](../reference/github-actions/playwright-smoke-test-ci-time.md)는 제어권이 넘어가는 한 틱을 남긴다. 첫 착지 직전 방향 유지, 점프를 눌렀다 떼기, 착지를 가로질러 계속 누르기를 중립 경로와 비교한다. 조작을 막는 동안 이미 쌓인 점프 예약도 비우고, 착지 다음 틱의 새 누름은 허용한다. 이어하기와 일반 착지 직전의 정상 점프 예약은 대조군으로 둔다.
+
+원화에서 뽑은 바닥은 충돌면의 윗선과 끝에서 그림도 끝나는지 확인한다. 동일 입력으로 끝을 넘어가는 틱과 착지 위치를 비교하고, 작은 화면에서 난간이 빈틈까지 이어져 보이는지 따로 살핀다. 좌표가 같아도 걸어갈 수 없는 길이 보이면 그림 검사는 실패다.
 
 ## 관련 노트
 - [macroquad WASM 빌드](../reference/macroquad/wasm-build.md) — 키 누른 뒤 rAF 둘
